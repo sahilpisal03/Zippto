@@ -65,6 +65,7 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 | D-47 | Margin decomposition check                  | DECIDED  |
 | D-48 | City robustness                             | DECIDED  |
 | D-49 | Dashboard design system                     | DECIDED  |
+| D-50 | Forecast prediction intervals               | DECIDED  |
 
 ---
 
@@ -326,16 +327,23 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 - **Finding (Stage 5):** Bengaluru stays above break-even under every sensitivity. Mumbai flips below break-even under D-17a (cancelled night orders cost INR 65) and sits 40 orders above it under strict fee reversal.
 - **Rule:** The memo classifies Bengaluru as robust and Mumbai as conditional. Hyderabad and Gurugram remain below break-even under every scenario. No recommendation claims Mumbai breaks even unless the D-17 question is resolved.
 
-## D-49. Dashboard design system: DECIDED
+## D-49. Dashboard design system: DECIDED (revised from Zippto logo)
 
-- **Theme:** Light mode, dense analytics layout applied via `.streamlit/config.toml` and minimal targeted CSS where native components fail.
-- **Palette & WCAG contrast (computed programmatically):**
-  - Canvas `#F8FAFC` / Card surface `#FFFFFF`
-  - Navy text `#1E293B`: `13.98:1` on canvas, `14.63:1` on card (AA PASS)
-  - Primary Teal text/buttons `#0F766E`: `5.23:1` on canvas, `5.47:1` on card, `5.47:1` white-on-teal (AA PASS)
-  - Slate secondary text `#475569`: `7.24:1` on canvas, `7.58:1` on card (AA PASS)
-  - Amber caution text `#B45309`: `5.02:1` on card (AA PASS)
-  - Rose negative/loss text `#BE123C`: `6.29:1` on card, `6.29:1` white-on-rose (AA PASS)
-- **Chart accents (paired with text/sign labels, never color alone):** Teal `#0D9488`, Navy `#1E293B`, Slate `#64748B`, Amber `#D97706`, Rose `#E11D48`.
+- **Revision note:** Updated from initial teal/slate palette to a brand-derived palette extracted from `dashboard/img/Zippto logo.png` (2000×2000, dominant saturated color `#F81068` — 298,563 pixels, ~59% of chromatic pixels; secondary gold `#F8C010`).
+- **Theme:** Light mode, dense analytics layout applied via `.streamlit/config.toml` and minimal targeted CSS.
+- **Palette & WCAG AA contrast (computed programmatically):**
+  - Canvas `#FDF8FA` / Card surface `#FFFFFF`
+  - Brand primary `#B8004C` (accessible darkened `#F81068`): `6.68:1` on card, `6.36:1` on canvas, `6.68:1` white-on-brand (AA PASS)
+  - Navy body text `#1E293B`: `14.63:1` on card, `13.92:1` on canvas (AA PASS)
+  - Slate secondary text `#475569`: `7.58:1` on card (AA PASS)
+  - Positive / gain `#0F766E` (teal): `5.47:1` on card (AA PASS)
+  - Negative / loss `#9F1239` (crimson): `8.02:1` on card (AA PASS)
+  - Caution `#92400E` (amber): `7.09:1` on card (AA PASS)
+- **Chart accents (paired with signed value labels, never color alone):** Positive `#0F766E`, Negative `#9F1239`, Brand `#B8004C`, Neutral `#64748B`, Amber `#D97706`.
 - **Note:** `ui-ux-pro-max` priority rules from `SKILL.md` were applied manually because `scripts/search.py` returned Permission Denied inside the sandbox.
-- **Brand asset:** `dashboard/img/Zippto logo.png` (resolved relative to `Path(__file__).resolve().parent`), used as app logo and page icon.
+- **Brand asset:** `dashboard/img/Zippto logo.png` (resolved from script path), displayed at `140px` width in sidebar and header.
+
+## D-50. Forecast prediction intervals: DECIDED
+
+- **Rule:** Report indicative empirical prediction intervals (80% and 95%) for horizon weeks 1 and 2 (`hw1`, `hw2`) only, with empirical backtest coverage (`n=14` per week) shown beside the chart. Horizon weeks 3 and 4 (`hw3`, `hw4`) are reported as **point forecasts only** (`not_estimated`, no extrapolated intervals).
+- **Window:** Label the forecast window (`2026-11-23` to `2026-12-20 IST`, 28 nights) explicitly as **beyond dataset, no actuals** in both `forecast_4week.csv` and the dashboard.
