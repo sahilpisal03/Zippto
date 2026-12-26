@@ -1,0 +1,10 @@
+check,count,scope,script
+zero_or_negative_gmv,0,all cleaned orders,src/eda_clean.py
+discount_gt_gmv,0,all cleaned orders,src/eda_clean.py
+discount_at_75_cap,29518,delivered orders hitting INR 75 cap,src/eda_clean.py
+negative_net_revenue_delivered,23,delivered orders with net_revenue < 0,src/eda_clean.py
+negative_contribution_margin_delivered,24450,delivered orders with CM < 0,src/eda_clean.py
+refund_gmv_gt_original_gmv,0,delivered orders,src/eda_clean.py
+delivered_minutes_gt_20,499,delivered orders,src/eda_clean.py
+delivered_minutes_lt_5,28701,delivered orders,src/eda_clean.py
+gmv_gt_2500,70,delivered orders,src/eda_clean.py

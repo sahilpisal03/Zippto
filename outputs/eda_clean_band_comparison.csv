@@ -1,0 +1,6 @@
+window,hour_band,delivered_orders,cancelled_orders,cancellation_rate_pct,share_of_window_delivered_pct,gmv_inr,refund_gmv_inr,net_gmv_inr,aov_inr,avg_discount_inr,discount_rate_pct,promo_usage_pct,on_time_pct,refund_rate_pct,avg_delivery_fee_inr,avg_delivered_minutes,script
+post_launch_headline,night,29343,1253,4.1,16.89,13940154.26,378998.28,13561155.98,475.08,10.84,2.28,18.12,80.31,2.72,11.58,12.51,src/eda_clean.py
+post_launch_headline,day,129727,3321,2.5,74.67,74629428.86,1348007.69,73281421.17,575.28,11.73,2.04,17.9,66.5,1.81,15.0,9.13,src/eda_clean.py
+post_launch_headline,late,14656,363,2.42,8.44,8434222.32,155775.06,8278447.26,575.48,11.74,2.04,17.82,67.34,1.85,15.0,9.09,src/eda_clean.py
+pre_launch_context,day,128738,3345,2.53,89.87,74254311.16,1337451.38,72916859.78,576.79,11.86,2.06,18.08,66.55,1.8,15.0,9.12,src/eda_clean.py
+pre_launch_context,late,14517,379,2.54,10.13,8373089.6,154321.04,8218768.56,576.78,11.7,2.03,17.63,66.15,1.84,15.0,9.15,src/eda_clean.py

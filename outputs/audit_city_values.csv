@@ -1,0 +1,14 @@
+city,store_city,row_count,trimmed_lower,store_city_lower,matches_store_city,script
+Bengaluru,Bengaluru,80069,bengaluru,bengaluru,True,src/audit.py
+bengaluru ,Bengaluru,11592,bengaluru,bengaluru,True,src/audit.py
+Bangalore,Bengaluru,11547,bangalore,bengaluru,False,src/audit.py
+BLR,Bengaluru,11473,blr,bengaluru,False,src/audit.py
+Gurugram,Gurugram,42520,gurugram,gurugram,True,src/audit.py
+Gurgaon,Gurugram,9194,gurgaon,gurugram,False,src/audit.py
+gurugram,Gurugram,9060,gurugram,gurugram,True,src/audit.py
+Hyderabad,Hyderabad,42024,hyderabad,hyderabad,True,src/audit.py
+hyderabad ,Hyderabad,9023,hyderabad,hyderabad,True,src/audit.py
+Hyd,Hyderabad,9007,hyd,hyderabad,False,src/audit.py
+Mumbai,Mumbai,72635,mumbai,mumbai,True,src/audit.py
+Bombay,Mumbai,15645,bombay,mumbai,False,src/audit.py
+mumbai,Mumbai,15543,mumbai,mumbai,True,src/audit.py

@@ -1,0 +1,9 @@
+# AI Use Log
+
+Record each use of AI output, how it was checked, and any error found (per AGENTS.md section 14).
+
+| Date | Stage | Tool / Model | How AI was used | Verification check | Error found (if any) |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | Checkpoint 1 | Antigravity | Planned scaffold and wrote `src/audit.py` (originally `src/eda.py`) to profile `data/raw/` | Ran `src/audit.py` twice and compared SHA-256 hashes of all output files | **Real error caught:** Initial pass matched `REFUNDED` rows to original orders on exact `order_id`, reporting `0` matched and `10,128` unmatched. Inspecting `data/raw/orders.csv` showed every `REFUNDED` row appends `-R` to the original `order_id` (e.g., `O0306630-R`). Fixed to strip `-R` before matching and re-ran twice (`10,128/10,128` matched, SHA-256 identical across runs). |
+| 2026-12-25 | Checkpoint 2 | Antigravity | Wrote `src/clean.py` and `src/test_clean.py` following AGENTS.md section 8 cleaning order; merged `requirements-dev.txt` into `requirements.txt` | Ran `src/clean.py` twice (SHA-256 identical on `orders_clean.parquet` and `data_quality.csv`) and ran `src/test_clean.py` (all assertions passed) | None found in `src/clean.py`. **Process note:** Ponytail principles applied (stdlib/pandas only, runnable test added); **EGM goldfish review did not run** for Checkpoint 2. |
+| 2026-12-26 | Stage 3 prep | Antigravity (EGM: `egm-design`, `egm-comprehension`) | Renamed `src/eda.py` → `src/audit.py`, `01_eda.ipynb` → `01_data_audit.ipynb`, `outputs/eda_*` → `outputs/audit_*`; ran fresh-context EGM goldfish reviews on `WORKFLOW.md` and `docs/DECISIONS.md` | Ran `src/audit.py` twice (SHA-256 identical, zero content diff apart from script name) | EGM flagged 4 blockers (missing `docs/WORKFLOW.md` path mismatch, D-07 dedup key wording, D-04/D-14/D-19 denominator & margin reversal wording, undefined default unit-economics window) plus major/nit items reported to project owner. |

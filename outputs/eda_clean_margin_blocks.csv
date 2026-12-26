@@ -1,0 +1,16 @@
+window,city,hour_band,delivered_orders,goods_margin_per_order,delivery_fee_per_order,refund_reversal_per_order,net_revenue_per_order,rider_cost_per_order,packaging_cost_per_order,cm_before_store_cost_per_order,night_store_cost_per_order,contribution_margin_per_order,total_contribution_margin_inr,script
+post_launch_headline,ALL_CITIES,night,29343,102.13,11.58,-2.84,110.87,-58.0,-7.0,45.87,-70.23,-24.36,-714893.05,src/eda_clean.py
+post_launch_headline,ALL_CITIES,day,129727,123.98,15.0,-2.29,136.7,-34.0,-7.0,95.7,-0.0,95.7,12414379.56,src/eda_clean.py
+post_launch_headline,ALL_CITIES,late,14656,124.02,15.0,-2.34,136.68,-42.0,-7.0,87.68,-0.0,87.68,1285102.0,src/eda_clean.py
+post_launch_headline,Bengaluru,night,10070,102.65,11.75,-2.92,111.47,-58.0,-7.0,46.47,-51.16,-4.69,-47252.86,src/eda_clean.py
+post_launch_headline,Bengaluru,day,43722,123.91,15.0,-2.3,136.6,-34.0,-7.0,95.6,-0.0,95.6,4179913.34,src/eda_clean.py
+post_launch_headline,Bengaluru,late,4957,122.85,15.0,-2.37,135.48,-42.0,-7.0,86.48,-0.0,86.48,428684.62,src/eda_clean.py
+post_launch_headline,Gurugram,night,5239,101.3,11.38,-2.83,109.85,-58.0,-7.0,44.85,-98.34,-53.49,-280221.9,src/eda_clean.py
+post_launch_headline,Gurugram,day,23159,124.46,15.0,-2.31,137.15,-34.0,-7.0,96.15,-0.0,96.15,2226704.4,src/eda_clean.py
+post_launch_headline,Gurugram,late,2611,124.26,15.0,-2.02,137.24,-42.0,-7.0,88.24,-0.0,88.24,230394.94,src/eda_clean.py
+post_launch_headline,Hyderabad,night,5061,102.77,11.89,-2.53,112.12,-58.0,-7.0,47.12,-101.8,-54.67,-276700.42,src/eda_clean.py
+post_launch_headline,Hyderabad,day,23025,123.78,15.0,-2.23,136.55,-34.0,-7.0,95.55,-0.0,95.55,2199964.95,src/eda_clean.py
+post_launch_headline,Hyderabad,late,2556,125.37,15.0,-2.2,138.17,-42.0,-7.0,89.17,-0.0,89.17,227911.49,src/eda_clean.py
+post_launch_headline,Mumbai,night,8973,101.68,11.33,-2.93,110.08,-58.0,-7.0,45.08,-57.42,-12.34,-110717.87,src/eda_clean.py
+post_launch_headline,Mumbai,day,39821,123.91,15.0,-2.29,136.62,-34.0,-7.0,95.62,-0.0,95.62,3807796.87,src/eda_clean.py
+post_launch_headline,Mumbai,late,4532,124.41,15.0,-2.56,136.84,-42.0,-7.0,87.84,-0.0,87.84,398110.94,src/eda_clean.py

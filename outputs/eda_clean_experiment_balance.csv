@@ -1,0 +1,11 @@
+metric,metric_type,test_used,free_delivery_mean,free_delivery_ci_lo,free_delivery_ci_hi,control_mean,control_ci_lo,control_ci_hi,diff_fd_minus_ctrl,diff_boot_ci_lo,diff_boot_ci_hi,p_value,script
+city_share_Bengaluru,proportion,two_proportion_z_test + wilson_95ci,0.3439,0.3375,0.3503,0.3406,0.3342,0.347,0.0033,,,0.4784,src/eda_clean.py
+city_share_Gurugram,proportion,two_proportion_z_test + wilson_95ci,0.1767,0.1717,0.182,0.1817,0.1765,0.187,-0.005,,,0.1852,src/eda_clean.py
+city_share_Hyderabad,proportion,two_proportion_z_test + wilson_95ci,0.1767,0.1716,0.1819,0.1785,0.1734,0.1837,-0.0018,,,0.6203,src/eda_clean.py
+city_share_Mumbai,proportion,two_proportion_z_test + wilson_95ci,0.3027,0.2966,0.309,0.2992,0.293,0.3055,0.0035,,,0.4311,src/eda_clean.py
+pre_launch_any_order_share,proportion,two_proportion_z_test + wilson_95ci,0.8682,0.8636,0.8727,0.8577,0.8529,0.8623,0.0105,,,0.0017,src/eda_clean.py
+signup_days_before_launch,continuous,bootstrap_5000_seed42 + welch_t_crosscheck,253.6172,,,256.5688,,,-2.9516,-5.2065,-0.8375,0.0088,src/eda_clean.py
+pre_launch_orders_per_customer,continuous,bootstrap_5000_seed42 + welch_t_crosscheck,3.4076,,,3.4141,,,-0.0065,-0.066,0.0501,0.8257,src/eda_clean.py
+pre_launch_gmv_per_customer,continuous,bootstrap_5000_seed42 + welch_t_crosscheck,1961.7794,,,1972.9106,,,-11.1312,-45.929,25.0106,0.5337,src/eda_clean.py
+pre_launch_late_orders_per_customer,continuous,bootstrap_5000_seed42 + welch_t_crosscheck,0.343,,,0.3483,,,-0.0053,-0.0176,0.0065,0.394,src/eda_clean.py
+pre_launch_aov_per_order_conditional,continuous_conditional,bootstrap_5000_seed42 + welch_t_crosscheck,575.7114,,,577.8675,,,-2.156,-4.9977,0.7022,0.1381,src/eda_clean.py

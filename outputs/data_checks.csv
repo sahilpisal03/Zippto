@@ -1,0 +1,101 @@
+check_name,metric,value,notes,script
+row_counts,orders.csv,340249,raw data rows excluding header,src/audit.py
+row_counts,customers.csv,42000,raw data rows excluding header,src/audit.py
+row_counts,stores.csv,28,raw data rows excluding header,src/audit.py
+row_counts,riders.csv,240,raw data rows excluding header,src/audit.py
+row_counts,experiment_assignment.csv,42000,raw data rows excluding header,src/audit.py
+row_counts,cost_rider_by_hour.csv,24,raw data rows excluding header,src/audit.py
+docs,DATA_README.md_exists,True,present in data/raw/,src/audit.py
+docs,DATA_README_mentions_clock_start,False,silent on when delivered_minutes starts,src/audit.py
+blanks_orders,promo_code,280899,empty or whitespace string,src/audit.py
+blanks_orders,delivered_minutes,18921,empty or whitespace string,src/audit.py
+cost_sheet,gross_margin_on_goods,0.22,from data/raw/cost_sheet.json,src/audit.py
+cost_sheet,night_store_cost_per_store_per_night_inr,2300.0,from data/raw/cost_sheet.json,src/audit.py
+cost_sheet,notes,"Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders.",from data/raw/cost_sheet.json,src/audit.py
+cost_sheet,packaging_cost_per_order,7.0,from data/raw/cost_sheet.json,src/audit.py
+rider_cost_tiers,rate_58.00,"0,1,2,3",IST hours sharing this rider_cost_per_order (INR),src/audit.py
+rider_cost_tiers,rate_42.00,"4,5,22,23",IST hours sharing this rider_cost_per_order (INR),src/audit.py
+rider_cost_tiers,rate_34.00,"6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",IST hours sharing this rider_cost_per_order (INR),src/audit.py
+timestamps,rows_ending_Z_raw,102224,raw orders.csv rows stamped in UTC (Z),src/audit.py
+timestamps,rows_with_plus_offset_raw,0,raw orders.csv rows with +HH:MM,src/audit.py
+timestamps,rows_with_T_separator_raw,102224,ISO8601 T separator,src/audit.py
+timestamps,rows_naive_space_raw,238025,naive YYYY-MM-DD HH:MM:SS,src/audit.py
+timestamps_by_source,app,"total=238025, Z=0, non_Z=238025",,src/audit.py
+timestamps_by_source,legacy_pos,"total=102224, Z=102224, non_Z=0",,src/audit.py
+timezone_offset_check,l1_dist_converted_vs_naive_ist,0.0125,closer to 0 means +05:30 aligns distributions,src/audit.py
+timezone_offset_check,l1_dist_raw_utc_vs_naive_ist,0.6928,unconverted comparison,src/audit.py
+status_raw,CANCELLED,8793,raw orders.csv before cleaning,src/audit.py
+status_raw,DELIVERED,321328,raw orders.csv before cleaning,src/audit.py
+status_raw,REFUNDED,10128,raw orders.csv before cleaning,src/audit.py
+test_rows,is_test=False,339332,raw flag value counts,src/audit.py
+test_rows,is_test=True,917,raw flag value counts,src/audit.py
+test_rows,unique_test_customer_ids,1,C_TEST_QA,src/audit.py
+test_rows,non_flagged_rows_with_test_customer_id,0,matches by ID only,src/audit.py
+test_rows,test_customer_ids_in_customers_csv,0,,src/audit.py
+test_rows,test_customer_ids_in_experiment_csv,0,,src/audit.py
+timestamps,rows_ending_Z_after_test_removal,101970,non-test UTC rows,src/audit.py
+duplicates,raw_excess_rows_by_order_id,3702,before test removal,src/audit.py
+duplicates,unique_duplicated_order_ids_no_test,3685,after test removal,src/audit.py
+duplicates,excess_duplicate_rows_no_test,3685,rows removed by keeping 1 per order_id,src/audit.py
+duplicates,refunded_rows_sharing_order_id,246,REFUNDED rows inside duplicate order_id groups,src/audit.py
+duplicates,non_refund_excess_rows_by_order_id,3562,order_id duplicates excluding REFUNDED,src/audit.py
+duplicates,non_refund_unique_dup_order_ids,3562,order IDs with >=2 non-refund rows,src/audit.py
+duplicates_non_refund_types,diff_other_columns,1044,order_id count,src/audit.py
+duplicates_non_refund_types,exact_identical_raw,1085,order_id count,src/audit.py
+duplicates_non_refund_types,same_ist_ts_diff_raw_tz_or_format,1056,order_id count,src/audit.py
+duplicates_non_refund_types,same_ist_ts_diff_source_or_city_spelling,377,order_id count,src/audit.py
+cities,distinct_raw_city_values_no_test,13,before trim/lower,src/audit.py
+cities,distinct_store_cities,4,"Bengaluru,Gurugram,Hyderabad,Mumbai",src/audit.py
+cities,unmapped_store_ids,0,orders with store_id missing from stores.csv,src/audit.py
+cities,city_vs_store_city_mismatches_after_trim_lower,56866,after simple trim/lower,src/audit.py
+refunds,gap_min_median_p90_max_minutes,360.0 / 360.0 / 360.0 / 360.0,unique refund rows minus original order IST timestamp,src/audit.py
+refunds,gap_negative_rows,0,refund timestamp before original order timestamp,src/audit.py
+refunds,total_refund_rows_no_test,10128,status == REFUNDED,src/audit.py
+refunds,unique_refund_order_ids,10005,link convention: original order_id + '-R',src/audit.py
+refunds,refund_excess_duplicate_rows,123,duplicate rows sharing the same -R order_id,src/audit.py
+refunds,refund_rows_ending_dash_R,10128,order_id ends with '-R',src/audit.py
+refunds,matched_to_original_order,10128,linked after stripping '-R',src/audit.py
+refunds,unmatched_refund_rows,0,orig_order_id not found in non-refund orders,src/audit.py
+refunds,full_refund_rows,66,|refund gmv| == original gmv,src/audit.py
+refunds,partial_refund_rows,10062,|refund gmv| != original gmv,src/audit.py
+refunds,refund_gmv_positive_rows,0,,src/audit.py
+refunds,refund_gmv_negative_rows,10128,,src/audit.py
+refunds,refund_nonzero_delivery_fee_rows,0,delivery_fee value on refund rows,src/audit.py
+refunds,refund_nonzero_discount_rows,0,,src/audit.py
+refunds,refund_delivery_fee_min_max,0.00 to 0.00,,src/audit.py
+date_bounds,min_ist_order_ts,2026-08-03 06:00:31,earliest non-test non-refund order,src/audit.py
+date_bounds,max_ist_order_ts,2026-11-22 23:59:33,latest non-test non-refund order,src/audit.py
+date_bounds,total_days_since_launch,56,2026-09-28 to 2026-11-22 inclusive,src/audit.py
+date_bounds,final_date_night_orders_00_04,521,orders on 2026-11-22 00:00-04:00 IST,src/audit.py
+status_dedup_non_refund,DELIVERED,316981,,src/audit.py
+status_dedup_non_refund,CANCELLED,8661,,src/audit.py
+on_time,delivered_missing_delivered_minutes,0,,src/audit.py
+on_time,delivered_missing_promised_minutes,0,,src/audit.py
+on_time,delivered_minutes_min_max,4.0 to 27.0,,src/audit.py
+on_time,promised_minutes_unique,"10,15",,src/audit.py
+on_time,non_delivered_with_delivered_minutes,0,,src/audit.py
+gmv_check,non_refund_negative_gmv_rows,0,confirm GMV non-negative on order rows,src/audit.py
+experiment_srm,group_control,20902,assigned customers,src/audit.py
+experiment_srm,group_free_delivery,21098,assigned customers,src/audit.py
+experiment_srm,duplicate_customer_ids_in_exp,0,,src/audit.py
+experiment_srm,chi2_stat_50_50,0.914667,control vs free_delivery,src/audit.py
+experiment_srm,srm_p_value,0.338879,two-sided chi-square df=1,src/audit.py
+stores,total_stores,28,,src/audit.py
+stores,night_enabled_stores,16,"SBEN00,SBEN01,SBEN02,SBEN03,SGUR00,SGUR01,SGUR02,SGUR03,SHYD00,SHYD01,SHYD02,SHYD03,SMUM00,SMUM01,SMUM02,SMUM03",src/audit.py
+store_nights,total_night_enabled_store_nights,896,,src/audit.py
+store_nights,active_store_nights_with_orders,896,,src/audit.py
+store_nights,empty_store_nights_zero_orders,0,,src/audit.py
+store_nights,night_orders_from_non_night_enabled_stores,0,,src/audit.py
+d04_sensitivity_preview,brief_rule_total_inr,2060800.00,all night-enabled store-nights incl. empty,src/audit.py
+d04_sensitivity_preview,costfile_rule_total_inr,2060800.00,active store-nights only,src/audit.py
+d04_sensitivity_preview,difference_inr,0.00,brief minus cost-file,src/audit.py
+d04_sensitivity_preview,brief_per_night_order_inr,70.23,,src/audit.py
+d04_sensitivity_preview,costfile_per_night_order_inr,70.23,,src/audit.py
+d19_city_week_check,total_city_weeks,32,,src/audit.py
+d19_city_week_check,city_weeks_with_zero_night_orders,0,0 means every city-week can allocate store cost,src/audit.py
+d05_repeat_preview,night_customers_since_launch,8968,,src/audit.py
+d05_repeat_preview,repeat_2plus_night_orders_pct,85.72,headline D-05,src/audit.py
+d05_repeat_preview,repeat_2plus_any_delivered_pct,97.97,comparison (a) D-05,src/audit.py
+d05_repeat_preview,repeat_2plus_after_first_night_pct,94.77,comparison (b) D-05,src/audit.py
+d09_conversion_preview,conv_any_delivered_pct,89.48,headline D-09,src/audit.py
+d09_conversion_preview,conv_night_delivered_pct,21.35,night-only D-09,src/audit.py

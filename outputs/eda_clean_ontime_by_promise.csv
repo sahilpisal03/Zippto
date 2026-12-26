@@ -1,0 +1,4 @@
+promised_minutes,hour_band,delivered_orders_all_16w,delivered_orders_post_launch,on_time_pct_post_launch,delivered_min_median_post,delivered_min_mean_post,delivered_min_p90_post,delivered_min_max_post,exact_1to1_band_mapping,script
+10,day,258465,129727,66.5,9.0,9.13,14.0,25.0,True,src/eda_clean.py
+10,late,29173,14656,67.34,9.0,9.09,13.0,23.0,True,src/eda_clean.py
+15,night,29343,29343,80.31,13.0,12.51,17.0,27.0,True,src/eda_clean.py

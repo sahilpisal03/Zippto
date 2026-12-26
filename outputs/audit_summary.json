@@ -1,0 +1,35 @@
+{
+  "city_store_mismatches_after_trim_lower": 56866,
+  "cost_sheet": {
+    "gross_margin_on_goods": 0.22,
+    "night_store_cost_per_store_per_night_inr": 2300.0,
+    "notes": "Net revenue = 22% of (GMV - discount) + delivery fee. Night store cost applies to night-enabled stores for every night (00:00-04:00 IST) since launch, spread over that store-night's orders.",
+    "packaging_cost_per_order": 7.0
+  },
+  "date_max_ist": "2026-11-22 23:59:33",
+  "date_min_ist": "2026-08-03 06:00:31",
+  "distinct_raw_cities_no_test": 13,
+  "empty_store_nights": 0,
+  "file_row_counts": {
+    "cost_rider_by_hour.csv": 24,
+    "customers.csv": 42000,
+    "experiment_assignment.csv": 42000,
+    "orders.csv": 340249,
+    "riders.csv": 240,
+    "stores.csv": 28
+  },
+  "final_date_night_orders": 521,
+  "night_enabled_stores": 16,
+  "non_refund_excess_duplicate_rows": 3562,
+  "post_launch_delivered_night_orders": 29343,
+  "refund_full": 66,
+  "refund_matched": 10128,
+  "refund_partial": 10062,
+  "refund_rows_no_test": 10128,
+  "refund_unmatched": 0,
+  "script": "src/audit.py",
+  "srm_p_value": 0.338879,
+  "test_rows_flagged": 917,
+  "total_store_nights": 896,
+  "utc_marked_rows_raw": 102224
+}

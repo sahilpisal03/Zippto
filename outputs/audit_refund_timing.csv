@@ -1,0 +1,15 @@
+section,label,count_total,count_full,count_partial,value_minutes,script
+gap_bucket,<=0 min,0,0,0,,src/audit.py
+gap_bucket,0-15 min,0,0,0,,src/audit.py
+gap_bucket,15-60 min,0,0,0,,src/audit.py
+gap_bucket,1-4 hr,0,0,0,,src/audit.py
+gap_bucket,4-24 hr,10005,66,9939,,src/audit.py
+gap_bucket,1-3 days,0,0,0,,src/audit.py
+gap_bucket,>3 days,0,0,0,,src/audit.py
+summary_stat,min_minutes,10005,,,360.0,src/audit.py
+summary_stat,p10_minutes,10005,,,360.0,src/audit.py
+summary_stat,median_minutes,10005,,,360.0,src/audit.py
+summary_stat,mean_minutes,10005,,,360.0,src/audit.py
+summary_stat,p90_minutes,10005,,,360.0,src/audit.py
+summary_stat,max_minutes,10005,,,360.0,src/audit.py
+summary_stat,negative_gap_count,0,,,0,src/audit.py

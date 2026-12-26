@@ -1,0 +1,17 @@
+store_id,city,night_enabled,total_calendar_nights,active_nights_with_orders,empty_nights_zero_orders,delivered_night_orders,script
+SBEN00,Bengaluru,True,56,56,0,2517,src/audit.py
+SBEN01,Bengaluru,True,56,56,0,2588,src/audit.py
+SBEN02,Bengaluru,True,56,56,0,2494,src/audit.py
+SBEN03,Bengaluru,True,56,56,0,2471,src/audit.py
+SGUR00,Gurugram,True,56,56,0,1269,src/audit.py
+SGUR01,Gurugram,True,56,56,0,1340,src/audit.py
+SGUR02,Gurugram,True,56,56,0,1308,src/audit.py
+SGUR03,Gurugram,True,56,56,0,1322,src/audit.py
+SHYD00,Hyderabad,True,56,56,0,1260,src/audit.py
+SHYD01,Hyderabad,True,56,56,0,1263,src/audit.py
+SHYD02,Hyderabad,True,56,56,0,1240,src/audit.py
+SHYD03,Hyderabad,True,56,56,0,1298,src/audit.py
+SMUM00,Mumbai,True,56,56,0,2169,src/audit.py
+SMUM01,Mumbai,True,56,56,0,2248,src/audit.py
+SMUM02,Mumbai,True,56,56,0,2311,src/audit.py
+SMUM03,Mumbai,True,56,56,0,2245,src/audit.py

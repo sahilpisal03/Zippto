@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & local config
+.streamlit/secrets.toml
+.env
+*.key
+
+# OS clutter
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+metric_id,label,is_headline,numerator_customers,denominator_customers,repeat_rate_pct,definition,script
+headline_night_2plus,2+ delivered night orders since launch,True,7687,8968,85.72,"Among customers with >=1 delivered night order since 2026-09-28 IST, share with >=2 delivered night orders (00:00-03:59 IST) since launch.",src/audit.py
+comparison_any_2plus,2+ delivered orders of any kind since launch,False,8786,8968,97.97,"Among customers with >=1 delivered night order since 2026-09-28 IST, share with >=2 delivered orders at any IST hour since launch.",src/audit.py
+comparison_after_first_night_2plus,2+ delivered orders from/after first night order,False,8499,8968,94.77,"Among customers with >=1 delivered night order since 2026-09-28 IST, share with >=2 delivered orders at or after their first night order timestamp.",src/audit.py

@@ -1,0 +1,16 @@
+step,issue,rows_before,rows_affected,rows_after,fix,notes,script
+2_raw_count,orders.csv,340249,0,340249,Loaded all columns as text,,src/clean.py
+2_raw_count,customers.csv,42000,0,42000,Loaded all columns as text,,src/clean.py
+2_raw_count,stores.csv,28,0,28,Loaded all columns as text,,src/clean.py
+2_raw_count,riders.csv,240,0,240,Loaded all columns as text,,src/clean.py
+2_raw_count,experiment_assignment.csv,42000,0,42000,Loaded all columns as text,,src/clean.py
+2_raw_count,cost_rider_by_hour.csv,24,0,24,Loaded all columns as text,,src/clean.py
+3_remove_test_rows,is_test=True rows,340249,917,339332,Drop rows flagged is_test=True,test_customer_ids=C_TEST_QA; id_only_matches=0,src/clean.py
+4_convert_timestamps_ist,UTC-marked rows converted (+05:30),339332,0,339332,Convert Z/+00:00 to naive IST before deduplication,raw_utc_rows_incl_test=102224; non_test_utc_rows=101970,src/clean.py
+4b_separate_refund_rows,REFUNDED rows separated from order rows,339332,10128,329204,Hold REFUNDED rows separately for Step 7 linking (never counted as orders),refund_rows_raw_non_test=10128,src/clean.py
+4c_closed_hour_guard,Non-refund orders in IST hours 04-05,329204,0,329204,Verify zero orders in closed hours per D-03,closed_hour_orders=0,src/clean.py
+5_deduplicate_orders,Duplicate non-refund order rows,329204,3562,325642,"Keep first row sorted by order_id, source_system, created_at_ist, created_at, city, status",removed_non_refund_dups=3562,src/clean.py
+5b_deduplicate_refunds,Duplicate REFUNDED (-R) rows,10128,123,10005,Keep first row per unique -R refund ID under same sort order,removed_refund_dups=123; total_dups_removed=3685,src/clean.py
+6_standardise_cities,Non-canonical city spellings mapped,325642,0,325642,Map trimmed lowercased city via CITY_MAP; cross-check stores.csv,rows_spelling_changed=97912; mismatches_after_map=0,src/clean.py
+7_link_refunds,Unique refund rows linked to original orders,10005,0,10005,Strip '-R' suffix and attribute refund GMV to original order row (D-14),matched=10005; unmatched=0,src/clean.py
+8_final_cleaned,Final cleaned unique order rows,325642,0,325642,Write data/processed/orders_clean.parquet,delivered=316981; cancelled=8661; total_allocated_night_store_cost=2060800.00,src/clean.py

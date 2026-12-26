@@ -1,0 +1,11 @@
+period,hour_band,experiment_group,orders,mean_fee,min_fee,max_fee,pct_zero_fee,script
+post_launch,day_06_22,control,64257,15.0,15.0,15.0,0.0,src/audit.py
+post_launch,day_06_22,free_delivery,65470,15.0,15.0,15.0,0.0,src/audit.py
+post_launch,late_evening_22_24,control,7255,15.0,15.0,15.0,0.0,src/audit.py
+post_launch,late_evening_22_24,free_delivery,7401,15.0,15.0,15.0,0.0,src/audit.py
+post_launch,night_00_04,control,13589,25.0,25.0,25.0,0.0,src/audit.py
+post_launch,night_00_04,free_delivery,15754,0.0,0.0,0.0,100.0,src/audit.py
+pre_launch,day_06_22,control,64082,15.0,15.0,15.0,0.0,src/audit.py
+pre_launch,day_06_22,free_delivery,64656,15.0,15.0,15.0,0.0,src/audit.py
+pre_launch,late_evening_22_24,control,7280,15.0,15.0,15.0,0.0,src/audit.py
+pre_launch,late_evening_22_24,free_delivery,7237,15.0,15.0,15.0,0.0,src/audit.py

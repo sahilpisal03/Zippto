@@ -1,0 +1,4 @@
+metric,unadjusted_diff,unadjusted_se,unadjusted_p_value,adjusted_diff,adjusted_se,adjusted_ci_lo,adjusted_ci_hi,adjusted_p_value,covariates,script
+pre_launch_orders_per_customer,-0.0065,0.0297,0.8257,-0.0483,0.0266,-0.1005,0.0038,0.0695,pre_ordered_any + signup_days_before_launch,src/eda_clean.py
+pre_launch_gmv_per_customer,-11.1312,17.8857,0.5337,-35.2637,16.1697,-66.9557,-3.5716,0.0292,pre_ordered_any + signup_days_before_launch,src/eda_clean.py
+pre_launch_late_orders_per_customer,-0.0053,0.0062,0.394,-0.0095,0.006,-0.0213,0.0024,0.1165,pre_ordered_any + signup_days_before_launch,src/eda_clean.py

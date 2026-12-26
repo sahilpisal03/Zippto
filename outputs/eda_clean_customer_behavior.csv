@@ -1,0 +1,4 @@
+segment,customers,share_of_active_customers_pct,had_pre_launch_order_pct,mean_post_total_orders,median_post_total_orders,mean_post_night_orders,mean_post_non_night_orders,script
+dual_night_and_day,7740,20.6,90.85,7.26,7.0,3.27,3.98,src/eda_clean.py
+night_only,1228,3.27,60.5,3.27,3.0,3.27,0.0,src/eda_clean.py
+day_or_late_only,28612,76.14,89.87,3.97,3.0,0.0,3.97,src/eda_clean.py
