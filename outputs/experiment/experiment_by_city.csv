@@ -1,0 +1,8 @@
+# Period labels (D-40): L1-L8 post-launch (2026-09-28..2026-11-22 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42) on night orders per assigned user (ITT).
+# Holm family: city_level_tests (4 cities).
+city,label,period_labels,fd_n,ctrl_n,free_delivery_mean,control_mean,diff_fd_minus_ctrl,pct_lift,ci_lo,ci_hi,p_value,holm_family,p_value_holm,test_used,script
+Bengaluru,ITT,L1-L8,7255,7119,0.735906,0.66456,0.071347,10.7359,0.021006,0.121581,0.005907,city_level_tests,0.011814,bootstrap_5000_seed42,src/experiment.py
+Gurugram,ITT,L1-L8,3729,3798,0.765353,0.627962,0.137391,21.8788,0.06776,0.208013,0.000156,city_level_tests,0.000468,bootstrap_5000_seed42,src/experiment.py
+Hyderabad,ITT,L1-L8,3727,3731,0.712369,0.644867,0.067502,10.4676,-0.003293,0.138305,0.058357,city_level_tests,0.058357,bootstrap_5000_seed42,src/experiment.py
+Mumbai,ITT,L1-L8,6387,6254,0.768123,0.650304,0.117819,18.1175,0.063233,0.173632,2.8e-05,city_level_tests,0.00011,bootstrap_5000_seed42,src/experiment.py

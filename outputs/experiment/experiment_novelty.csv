@@ -1,0 +1,13 @@
+# Period labels (D-40): L1 (launch week 2026-09-28..2026-10-04) vs L2-L8 (2026-10-05..2026-11-22 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42) on weekly night orders/user and L1 vs L2-L8 interaction.
+# Holm family: none (novelty diagnostic, D-31).
+row_type,period_label,label,free_delivery_mean,control_mean,diff_fd_minus_ctrl,ci_lo,ci_hi,p_value,test_used,script
+weekly_lift,L1,ITT,0.108399,0.07937,0.029029,0.022256,0.03599,0.0,bootstrap_5000_seed42,src/experiment.py
+weekly_lift,L2,ITT,0.100341,0.078892,0.021449,0.014919,0.027836,0.0,bootstrap_5000_seed42,src/experiment.py
+weekly_lift,L3,ITT,0.095364,0.085111,0.010253,0.003653,0.016819,0.002375,bootstrap_5000_seed42,src/experiment.py
+weekly_lift,L4,ITT,0.090435,0.079035,0.0114,0.00506,0.017597,0.000344,bootstrap_5000_seed42,src/experiment.py
+weekly_lift,L5,ITT,0.088302,0.080136,0.008166,0.001651,0.014478,0.012069,bootstrap_5000_seed42,src/experiment.py
+weekly_lift,L6,ITT,0.091667,0.081475,0.010192,0.003722,0.016557,0.001817,bootstrap_5000_seed42,src/experiment.py
+weekly_lift,L7,ITT,0.08797,0.081858,0.006112,-0.000338,0.012657,0.067497,bootstrap_5000_seed42,src/experiment.py
+weekly_lift,L8,ITT,0.084226,0.08425,-2.4e-05,-0.006429,0.006351,0.994083,bootstrap_5000_seed42,src/experiment.py
+interaction_L1_minus_L2_L8_avg,L1 vs L2-L8,ITT,0.017212,-0.002167,0.019379,0.012909,0.025778,0.0,bootstrap_5000_seed42_interaction,src/experiment.py

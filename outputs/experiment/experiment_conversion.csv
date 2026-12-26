@@ -1,0 +1,6 @@
+# Period labels (D-40): L1-L8 post-launch (2026-09-28..2026-11-22 IST).
+# Inference (D-42): Two-proportion z-test with Wilson 95% CIs per group.
+# Holm family: headline_metrics (night_conversion_share_L1_L8 only; any_order_conversion_share_L1_L8 is secondary spillover check).
+metric,is_primary,label,free_delivery_rate,fd_wilson_lo,fd_wilson_hi,control_rate,ctrl_wilson_lo,ctrl_wilson_hi,diff_fd_minus_ctrl,ci_lo,ci_hi,p_value,holm_family,p_value_holm,test_used,script
+night_conversion_share_L1_L8,True,ITT,0.215281,0.209787,0.220879,0.21175,0.206265,0.217341,0.003531,-0.004307,0.011369,0.377279,headline_metrics,0.377279,two_proportion_z_test + wilson_95ci,src/experiment.py
+any_order_conversion_share_L1_L8,False,ITT (secondary spillover check),0.894966,0.890757,0.899032,0.894556,0.890319,0.898647,0.000411,-0.005459,0.00628,0.89089,secondary_check_not_in_headline,,two_proportion_z_test + wilson_95ci,src/experiment.py

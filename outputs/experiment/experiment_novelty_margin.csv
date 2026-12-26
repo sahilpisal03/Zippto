@@ -1,0 +1,5 @@
+# Period labels (D-40): L1 (launch week 2026-09-28..2026-10-04) vs L2-L8 (2026-10-05..2026-11-22 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42) on L1 minus L2-L8 weekly-average CM before store cost per assigned customer (same method as experiment_novelty.csv).
+# Holm family: none (novelty diagnostic, D-31).
+row_type,period_label,label,metric,free_delivery_mean,control_mean,diff_fd_minus_ctrl,ci_lo,ci_hi,p_value,test_used,script
+interaction_L1_minus_L2_L8_avg,L1 vs L2-L8,ITT,night_cm_before_store_per_assigned_user,0.558067,-0.303351,0.861417,0.428598,1.296416,8.6e-05,bootstrap_5000_seed42_interaction,src/experiment.py

@@ -1,0 +1,11 @@
+# Period labels (D-40): L1-L8 post-launch (2026-09-28..2026-11-22 IST); D-36 covariates from P1-P8 (2026-08-03..2026-09-27 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42); OLS HC0 robust SE cross-check for D-36 adjusted estimates only.
+# Holm family: headline_metrics (3 headline ITT continuous metrics + primary night conversion in experiment_conversion.csv).
+# Store cost (D-28): Excluded from ITT margin (treated as fixed across groups).
+metric,label,adjustment,is_headline,period_labels,free_delivery_mean,control_mean,diff_fd_minus_ctrl,pct_lift,ci_lo,ci_hi,p_value,ols_hc0_est,ols_hc0_se,ols_hc0_p_value,holm_family,p_value_holm,test_used,script
+night_orders_per_assigned_user,ITT,unadjusted,False,L1-L8,0.746706,0.650129,0.096577,14.855,0.066741,0.126235,0.0,,,,headline_metrics,0.0,bootstrap_5000_seed42,src/experiment.py
+night_orders_per_assigned_user,ITT,d36_covariate_adjusted,True,L1-L8 (covs: P1-P8),0.746706,0.650129,0.096808,14.8906,0.066552,0.126833,0.0,0.096808,0.015121,0.0,headline_metrics,0.0,bootstrap_5000_seed42_ols_d36 + ols_hc0_crosscheck,src/experiment.py
+night_gmv_per_assigned_user,ITT,unadjusted,False,L1-L8,355.085468,308.514068,46.5714,15.0954,32.361492,61.016605,0.0,,,,headline_metrics,0.0,bootstrap_5000_seed42,src/experiment.py
+night_gmv_per_assigned_user,ITT,d36_covariate_adjusted,True,L1-L8 (covs: P1-P8),355.085468,308.514068,46.603499,15.1058,32.118577,61.506634,0.0,46.603499,7.423636,0.0,headline_metrics,0.0,bootstrap_5000_seed42_ols_d36 + ols_hc0_crosscheck,src/experiment.py
+night_cm_before_store_per_assigned_user,ITT,unadjusted,False,L1-L8,25.70806,38.442173,-12.734112,-33.1254,-14.350005,-11.084884,0.0,,,,headline_metrics,0.0,bootstrap_5000_seed42,src/experiment.py
+night_cm_before_store_per_assigned_user,ITT,d36_covariate_adjusted,True,L1-L8 (covs: P1-P8),25.70806,38.442173,-12.749538,-33.1655,-14.291252,-11.107016,0.0,-12.749538,0.823245,0.0,headline_metrics,0.0,bootstrap_5000_seed42_ols_d36 + ols_hc0_crosscheck,src/experiment.py

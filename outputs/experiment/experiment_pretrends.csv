@@ -1,0 +1,22 @@
+# Period labels (D-40): P1-P8 pre-launch (2026-08-03..2026-09-27 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42) on weekly FD-Ctrl gaps and linear treat x period slope.
+# Holm family: none (pre-trend diagnostic). Non-rejection means 'no detectable pre-trend', not proof of parallel trends (8-week power limit).
+row_type,metric,period_label,diff_fd_minus_ctrl,ci_lo,ci_hi,p_value,interpretation,test_used,script
+weekly_gap,orders_per_customer,P1,-0.00308,-0.016804,0.010512,0.661695,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,orders_per_customer,P2,0.013702,4e-06,0.027032,0.04756,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,orders_per_customer,P3,0.004263,-0.009324,0.017911,0.543626,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,orders_per_customer,P4,-0.001094,-0.015103,0.012803,0.878084,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,orders_per_customer,P5,0.002771,-0.011055,0.016672,0.692949,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,orders_per_customer,P6,-0.009435,-0.023323,0.004035,0.178786,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,orders_per_customer,P7,-0.001361,-0.015078,0.011971,0.843032,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,orders_per_customer,P8,-0.012315,-0.025745,0.001842,0.080785,,bootstrap_5000_seed42,src/experiment.py
+linear_slope_interaction,orders_per_customer,P1-P8 slope,-0.002109,-0.004048,-0.000225,0.031081,detectable pre-trend (p < 0.05),bootstrap_5000_seed42_linear_slope,src/experiment.py
+weekly_gap,gmv_per_customer,P1,-0.069944,-8.705952,8.844481,0.987428,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,gmv_per_customer,P2,6.625406,-1.863138,15.187176,0.126104,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,gmv_per_customer,P3,-0.539172,-8.969393,8.315405,0.902245,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,gmv_per_customer,P4,0.634391,-7.91177,9.18379,0.883425,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,gmv_per_customer,P5,-1.106464,-10.103242,7.265451,0.802277,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,gmv_per_customer,P6,-5.230881,-13.824917,3.084382,0.227597,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,gmv_per_customer,P7,-2.591924,-11.031518,5.915058,0.555671,,bootstrap_5000_seed42,src/experiment.py
+weekly_gap,gmv_per_customer,P8,-8.852598,-17.528404,-0.174769,0.046619,,bootstrap_5000_seed42,src/experiment.py
+linear_slope_interaction,gmv_per_customer,P1-P8 slope,-1.468824,-2.715131,-0.241255,0.018951,detectable pre-trend (p < 0.05),bootstrap_5000_seed42_linear_slope,src/experiment.py

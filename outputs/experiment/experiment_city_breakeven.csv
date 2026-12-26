@@ -1,0 +1,9 @@
+# Period labels (D-40): L1-L8 post-launch (2026-09-28..2026-11-22 IST).
+# Inference (D-42): Descriptive reconciliation (no hypothesis test).
+# Holm family: none. Fixed night store cost evaluated at city aggregate level per D-28.
+# Margin base: Headline breakeven & orders-gap use CONTROL margin before store cost (₹25 fee, no free-delivery subsidy). Blended (FD+Ctrl) shown beside it for reference.
+city,period_labels,night_delivered_orders,fixed_night_store_cost_inr,net_night_cm_blended_inr,ctrl_cm_before_store_per_order,breakeven_orders_ctrl_base,orders_gap_to_breakeven_ctrl_base,blended_cm_before_store_per_order,breakeven_orders_blended_base,orders_gap_to_breakeven_blended_base,script
+Bengaluru,L1-L8,10070,515200.0,-47252.86,58.82,8760,-1310,46.47,11087,1017,src/experiment.py
+Gurugram,L1-L8,5239,515200.0,-280221.9,58.06,8875,3636,44.85,11487,6248,src/experiment.py
+Hyderabad,L1-L8,5061,515200.0,-276700.42,61.1,8433,3372,47.12,10933,5872,src/experiment.py
+Mumbai,L1-L8,8973,515200.0,-110717.87,58.96,8739,-234,45.08,11430,2457,src/experiment.py

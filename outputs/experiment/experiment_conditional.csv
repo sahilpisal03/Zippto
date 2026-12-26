@@ -1,0 +1,9 @@
+# NOTE: Conditional on placing a delivered night order; subject to selection bias (not an ITT causal estimate).
+# Period labels (D-40): L1-L8 post-launch (2026-09-28..2026-11-22 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42).
+# Holm family: none (descriptive conditional comparison, not headline causal claim).
+metric,label,free_delivery_orders,control_orders,free_delivery_mean,control_mean,diff_fd_minus_ctrl,ci_lo,ci_hi,p_value,test_used,script
+night_aov_gmv_conditional,conditional_on_delivered_night_order,15754,13589,475.5359,474.5427,0.9932,-4.2367,6.0671,0.708003,bootstrap_5000_seed42,src/experiment.py
+night_cm_before_store_per_order_conditional,conditional_on_delivered_night_order,15754,13589,34.4286,59.1301,-24.7014,-25.8934,-23.5055,0.0,bootstrap_5000_seed42,src/experiment.py
+night_refund_gmv_per_order_conditional,conditional_on_delivered_night_order,15754,13589,12.8625,12.9783,-0.1158,-1.8019,1.5971,0.89455,bootstrap_5000_seed42,src/experiment.py
+night_on_time_rate_conditional,conditional_on_delivered_night_order,15754,13589,0.8036,0.8026,0.001,-0.0078,0.0102,0.822233,bootstrap_5000_seed42,src/experiment.py

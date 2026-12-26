@@ -55,6 +55,9 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 | D-37 | Refund basis check                          | DECIDED |
 | D-38 | On-time comparison across bands             | DECIDED |
 | D-39 | Pre-treatment GMV difference                | DECIDED |
+| D-40 | Period labels                               | DECIDED |
+| D-41 | Explaining DiD results                      | DECIDED |
+| D-42 | Stage 4 estimation and inference            | DECIDED |
 
 ---
 
@@ -269,3 +272,22 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 - **Finding (Stage 3):** After adjustment, free-delivery customers had lower pre-launch GMV per customer (about ₹35, p ≈ 0.03).
 - **Rule:** Surface this as a pre-treatment difference in the memo's risks. Add a pre-period sensitivity: compare the change from pre-launch to post-launch between groups (difference-in-differences). Report it beside the D-36 estimates.
 - **Reason:** A pre-existing gap of this size can bias a simple post-launch comparison even after covariate adjustment.
+
+## D-40. Period labels: DECIDED
+
+- **Rule:** Two separate labels, never mixed. Pre-launch weeks: P1 to P8 (3 Aug to 27 Sep 2026). Post-launch weeks: L1 to L8 (28 Sep to 22 Nov 2026), where L1 is the launch week defined in D-10. "Week 1" alone is not used.
+- **Applies to:** Pre-trend tests use P1 to P8. Novelty tests use L1 against L2 to L8. The DiD compares P-period to L-period.
+- **Verify:** Every output file names its period labels in its header.
+
+## D-41. Explaining a difference-in-differences result: DECIDED
+
+- **Rule:** An explanation of a DiD sign or size is a hypothesis until it is tested. Stage 4 tests the cause before stating it. For any_order_share, the candidate cause is the pre-period gap (+1.05 pp favouring free delivery), and the test is the pre-trend and covariate-adjusted analysis.
+- **Prohibited:** Explaining a result with "regression to the mean" or "ceiling effects" without a test that shows it.
+- **Reporting:** Report the DiD, the pre-period gap, and the adjusted estimate together. Say explicitly that the sign flip is not evidence for or against an effect on ordering until the pre-trend check is done.
+
+## D-42. Estimation and inference for Stage 4: DECIDED
+
+- **Headline inference:** Bootstrap 95% CIs (5,000 resamples, seed 42), as per D-30.
+- **Cross-check:** OLS with HC0 robust SEs, for D-36 adjusted estimates only.
+- **Pre-trend test:** A linear slope of the treatment-by-period interaction over P1 to P8, with its CI. Non-rejection is reported as "no detectable pre-trend", not as proof of parallel trends. With eight weeks, power is limited, so the report says so.
+- **Multiple testing:** Holm correction within each family: headline metrics, city-level tests, and spillover metrics are separate families.

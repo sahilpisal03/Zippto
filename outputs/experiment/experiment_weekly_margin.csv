@@ -1,0 +1,12 @@
+# Period labels (D-40): L1-L8 post-launch (2026-09-28..2026-11-22 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42) on weekly contribution margin before fixed store cost per assigned customer (ITT, D-28).
+# Holm family: none (weekly novelty diagnostic, D-31).
+period_label,label,metric,free_delivery_mean,control_mean,diff_fd_minus_ctrl,ci_lo,ci_hi,p_value,test_used,script
+L1,ITT,night_cm_before_store_per_assigned_user,3.701816,4.53984,-0.838024,-1.275287,-0.412131,0.000116,bootstrap_5000_seed42,src/experiment.py
+L2,ITT,night_cm_before_store_per_assigned_user,3.492221,4.755028,-1.262806,-1.677414,-0.85001,0.0,bootstrap_5000_seed42,src/experiment.py
+L3,ITT,night_cm_before_store_per_assigned_user,3.256225,5.037625,-1.7814,-2.209201,-1.350954,0.0,bootstrap_5000_seed42,src/experiment.py
+L4,ITT,night_cm_before_store_per_assigned_user,3.070562,4.656453,-1.585892,-1.99325,-1.184514,0.0,bootstrap_5000_seed42,src/experiment.py
+L5,ITT,night_cm_before_store_per_assigned_user,3.03706,4.744061,-1.707001,-2.119459,-1.292497,0.0,bootstrap_5000_seed42,src/experiment.py
+L6,ITT,night_cm_before_store_per_assigned_user,3.216357,4.847964,-1.631607,-2.048501,-1.214737,0.0,bootstrap_5000_seed42,src/experiment.py
+L7,ITT,night_cm_before_store_per_assigned_user,2.99814,4.776574,-1.778434,-2.193387,-1.359941,0.0,bootstrap_5000_seed42,src/experiment.py
+L8,ITT,night_cm_before_store_per_assigned_user,2.93568,5.084628,-2.148949,-2.557806,-1.727555,0.0,bootstrap_5000_seed42,src/experiment.py

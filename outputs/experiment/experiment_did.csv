@@ -1,0 +1,10 @@
+# Period labels (D-40): P1-P8 (2026-08-03..2026-09-27) vs L1-L8 (2026-09-28..2026-11-22 IST).
+# Inference (D-42): Bootstrap 95% CIs (5,000 resamples, seed=42) for DiD; OLS HC0 for D-36 post-launch adjusted cross-check.
+# d36_post_adj_est formula: adjusts the POST-LAUNCH (L1-L8) LEVEL (not the DiD delta) via OLS y_post ~ 1 + treat + pre_ordered_any + signup_days_centered (any_order_share omits pre_ordered_any: post_ordered_any ~ 1 + treat + signup_days_centered).
+# Holm family: none (D-39/D-41 pre-period sensitivity). Note (D-41): any_order_share sign flip is not evidence for or against an effect without P1-P8 pre-trend check.
+metric,label,period_comparison,pre_gap_fd_minus_ctrl,fd_delta,ctrl_delta,did_fd_minus_ctrl,ci_lo,ci_hi,p_value,d36_post_adj_est,d36_post_adj_p_hc0,test_used,script
+gmv_per_customer,ITT,P1-P8 vs L1-L8,-11.131187,384.645722,299.547854,85.097868,49.289922,119.9617,2e-06,58.503388,0.001818,bootstrap_5000_seed42 (DiD) + ols_hc0 (D-36 post adj),src/experiment.py
+total_orders_per_customer,ITT,P1-P8 vs L1-L8,-0.006549,0.793061,0.657306,0.135755,0.077004,0.192455,3e-06,0.102604,0.001556,bootstrap_5000_seed42 (DiD) + ols_hc0 (D-36 post adj),src/experiment.py
+day_orders_per_customer,ITT,P1-P8 vs L1-L8,-0.001275,0.038582,0.008372,0.030209,-0.016197,0.078061,0.216061,0.004908,0.852135,bootstrap_5000_seed42 (DiD) + ols_hc0 (D-36 post adj),src/experiment.py
+late_orders_per_customer,ITT,P1-P8 vs L1-L8,-0.005274,0.007773,-0.001196,0.008969,-0.00704,0.024729,0.267636,0.000888,0.886148,bootstrap_5000_seed42 (DiD) + ols_hc0 (D-36 post adj),src/experiment.py
+any_order_share,ITT,P1-P8 vs L1-L8,0.010517,0.02678,0.036886,-0.010107,-0.017706,-0.002437,0.009943,0.000364,0.903373,bootstrap_5000_seed42 (DiD) + ols_hc0 (D-36 post adj),src/experiment.py
