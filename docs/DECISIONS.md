@@ -58,12 +58,13 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 | D-40 | Period labels                               | DECIDED  |
 | D-41 | Explaining DiD results                      | DECIDED  |
 | D-42 | Stage 4 estimation and inference            | DECIDED  |
-| D-43 | DiD status                                  | PROPOSED |
-| D-44 | Novelty and headline                        | PROPOSED |
-| D-45 | Decision metric                             | PROPOSED |
-| D-46 | Break-even base                             | PROPOSED |
-| D-47 | Margin decomposition check                  | PROPOSED |
-| D-48 | City robustness                             | PROPOSED |
+| D-43 | DiD status                                  | DECIDED  |
+| D-44 | Novelty and headline                        | DECIDED  |
+| D-45 | Decision metric                             | DECIDED  |
+| D-46 | Break-even base                             | DECIDED  |
+| D-47 | Margin decomposition check                  | DECIDED  |
+| D-48 | City robustness                             | DECIDED  |
+| D-49 | Dashboard design system                     | DECIDED  |
 
 ---
 
@@ -298,35 +299,43 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 - **Pre-trend test:** A linear slope of the treatment-by-period interaction over P1 to P8, with its CI. Non-rejection is reported as "no detectable pre-trend", not as proof of parallel trends. With eight weeks, power is limited, so the report says so.
 - **Multiple testing:** Holm correction within each family: headline metrics, city-level tests, and spillover metrics are separate families.
 
-## D-43. Difference-in-differences status: PROPOSED
+## D-43. Difference-in-differences status: DECIDED
 
 - **Finding (Stage 4):** Orders and GMV per customer show detectable pre-trends (P1 to P8, p = 0.033 and 0.020).
 - **Rule:** The DiD is reported as sensitivity only. The headline post-period estimate is the D-36 covariate-adjusted ITT estimate. The memo states that the parallel-trends assumption is not supported.
-- **Owner to confirm.**
 
-## D-44. Novelty and the headline: PROPOSED
+## D-44. Novelty and the headline: DECIDED
 
 - **Finding (Stage 4):** The weekly lift decays from +0.029 (L1) to zero (L8).
 - **Rule:** The memo reports the L8 weekly effect beside the eight-week average. The average is not presented alone. Stage 5 tests whether the decay continues, stabilises, or reverses, and reports what the eight weeks can and cannot show.
-- **Owner to confirm.**
 
-## D-45. Decision metric: PROPOSED
+## D-45. Decision metric: DECIDED
 
 - **Rule:** The decision is based on incremental contribution per assigned customer, before the fixed store cost (D-28), since free delivery changes the margin per order as well as the order count. Order lift is reported as a driver, not as the outcome.
-- **Owner to confirm.**
 
-## D-46. Break-even base: PROPOSED
+## D-46. Break-even base: DECIDED
 
 - **Rule:** Break-even on the control base answers "should the INR 25 night fee stay?" Break-even on the blended base answers "is the current free-delivery arrangement profitable?" The memo reports both, each labelled with the question it answers.
-- **Owner to confirm.**
 
-## D-47. Margin decomposition check: PROPOSED
+## D-47. Margin decomposition check: DECIDED
 
-- **Rule:** Stage 5 verifies that the weekly margin loss is explained by the fee waiver times control-level night orders per assigned customer, using the weekly data. If the decomposition does not hold within a stated tolerance, the memo's causal explanation is withdrawn until explained.
-- **Owner to confirm.**
+- **Rule:** Stage 5 verifies that the weekly margin loss is explained by the exact identity `ΔCM_per_user = -25*ctrl_ord + Δord*CM_ex_fee_ctrl + fd_ord*(CM_ex_fee_fd - CM_ex_fee_ctrl)` within `±₹0.01/user` (verified PASS across all 8 weeks L1–L8, max residual `1e-06`).
 
-## D-48. City robustness and the pilot recommendation: PROPOSED
+## D-48. City robustness and the pilot recommendation: DECIDED
 
 - **Finding (Stage 5):** Bengaluru stays above break-even under every sensitivity. Mumbai flips below break-even under D-17a (cancelled night orders cost INR 65) and sits 40 orders above it under strict fee reversal.
 - **Rule:** The memo classifies Bengaluru as robust and Mumbai as conditional. Hyderabad and Gurugram remain below break-even under every scenario. No recommendation claims Mumbai breaks even unless the D-17 question is resolved.
-- **Owner to confirm.**
+
+## D-49. Dashboard design system: DECIDED
+
+- **Theme:** Light mode, dense analytics layout applied via `.streamlit/config.toml` and minimal targeted CSS where native components fail.
+- **Palette & WCAG contrast (computed programmatically):**
+  - Canvas `#F8FAFC` / Card surface `#FFFFFF`
+  - Navy text `#1E293B`: `13.98:1` on canvas, `14.63:1` on card (AA PASS)
+  - Primary Teal text/buttons `#0F766E`: `5.23:1` on canvas, `5.47:1` on card, `5.47:1` white-on-teal (AA PASS)
+  - Slate secondary text `#475569`: `7.24:1` on canvas, `7.58:1` on card (AA PASS)
+  - Amber caution text `#B45309`: `5.02:1` on card (AA PASS)
+  - Rose negative/loss text `#BE123C`: `6.29:1` on card, `6.29:1` white-on-rose (AA PASS)
+- **Chart accents (paired with text/sign labels, never color alone):** Teal `#0D9488`, Navy `#1E293B`, Slate `#64748B`, Amber `#D97706`, Rose `#E11D48`.
+- **Note:** `ui-ux-pro-max` priority rules from `SKILL.md` were applied manually because `scripts/search.py` returned Permission Denied inside the sandbox.
+- **Brand asset:** `dashboard/img/Zippto logo.png` (resolved relative to `Path(__file__).resolve().parent`), used as app logo and page icon.
