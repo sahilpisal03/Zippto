@@ -25,6 +25,7 @@ for p in (str(SRC_DIR), str(APP_DIR)):
         sys.path.insert(0, p)
 
 from metrics import CITY_ORDER, LAUNCH_IST, compute_kpis, compute_repeat_rates, filter_orders, load_clean_orders
+from chat_rules import MAX_INPUT_CHARS, SUGGESTED_QUESTIONS, answer_question
 from simulator import (
     DEFAULT_DEMAND_MULT,
     DEFAULT_FEE,
@@ -210,7 +211,7 @@ def main() -> None:
         st.sidebar.image(str(LOGO_PATH), width=140)
     page = st.sidebar.radio(
         "Navigate",
-        ["Answer", "Economics", "Experiment", "Compare", "Forecast", "Simulator", "Method"],
+        ["Answer", "Economics", "Experiment", "Compare", "Forecast", "Simulator", "Ask Data", "Method"],
     )
     st.sidebar.markdown("---")
     st.sidebar.subheader("Filters")
@@ -574,7 +575,7 @@ def main() -> None:
                 st.metric("Orders gap to break-even", f"{bdict['gap_to_be_orders']:,}" if bdict["gap_to_be_orders"] is not None else "Unreachable", help="Negative = surplus orders above break-even; positive = shortfall.")
                 mf_col, note_col = st.columns([1, 1.4])
                 mf_col.metric("Minimum fee for break-even", f"₹{bdict['min_fee_for_be']:,.2f}" if bdict["min_fee_for_be"] is not None else "N/A", help="Minimum night fee needed to cover fixed store cost at current demand.")
-                note_col.caption("**Constant-demand caveat:** Demand stays constant unless you adjust the demand multiplier slider.")
+                note_col.caption("**Convention:** constant demand; control-arm margin per order; blended order volume; all customers at ₹25.")
                 st.write(f"Max rider cost: **₹{bdict['max_rider_cost_for_be']:.2f}** | Max stores/city: **{bdict['max_stores_per_city_for_be']:.2f}**")
 
         curve = []
@@ -596,7 +597,38 @@ def main() -> None:
         zero_l = alt.Chart(pd.DataFrame({"y": [0]})).mark_rule(color=NEG_CRIMSON, strokeDash=[4, 4]).encode(y="y:Q")
         st.altair_chart(ch_curve + zero_l, width="stretch")
 
-    # ---------------- Page 7: Method ----------------
+    # ---------------- Page 7: Ask Data (Rule-based chatbot, no AI) ----------------
+    elif page == "Ask Data":
+        page_header("Ask the Data", "28 Sep 2026 – 22 Nov 2026 IST", "Answers only from verified project functions and outputs. No AI model, no API key, no network calls.")
+        st.info(
+            "**Filters that apply:** Answers use the default full launch window (`28 Sep – 22 Nov 2026`, all cities).  \n"
+            "**Sidebar filters that do NOT apply:** Date preset, Cities, Hour bands, and Experiment group."
+        )
+        if "chat_history" not in st.session_state:
+            st.session_state["chat_history"] = []
+
+        selected_prompt = st.selectbox("Suggested questions", ["(Choose a suggested question)"] + SUGGESTED_QUESTIONS)
+        typed_prompt = st.text_input("Or type a question (max 300 characters)", max_chars=MAX_INPUT_CHARS, key="ask_data_input")
+
+        if st.button("Ask", type="primary"):
+            q_text = typed_prompt.strip() if typed_prompt.strip() else (selected_prompt if not selected_prompt.startswith("(") else "")
+            if q_text:
+                try:
+                    resp = answer_question(q_text, df)
+                except Exception:
+                    resp = {"status": "error", "answer": "Chatbot encountered an error. The rest of the dashboard remains available.", "filters": "", "source": ""}
+                st.session_state["chat_history"].append({"question": q_text, **resp})
+
+        for entry in reversed(st.session_state["chat_history"]):
+            st.markdown(f"**Q:** {entry['question']}")
+            st.markdown(f"**A:** {entry['answer']}")
+            if entry.get("filters") or entry.get("source"):
+                st.caption(f"Filters: {entry.get('filters', '—')} | Source: {entry.get('source', '—')}")
+            st.markdown("---")
+
+        st.caption("Rule-based answer no AI")
+
+    # ---------------- Page 8: Method ----------------
     elif page == "Method":
         page_header("Method, Definitions & Audit Notes", active_range, "Technical decision IDs, file paths, and statistical caveats.")
         st.markdown(

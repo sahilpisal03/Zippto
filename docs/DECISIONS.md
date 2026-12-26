@@ -36,11 +36,11 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 | D-18 | City standardisation                        | DECIDED  |
 | D-19 | Night store cost under filters              | DECIDED  |
 | D-20 | Dashboard computation                       | DECIDED  |
-| D-21 | Chatbot design and model                    | DECIDED  |
+| D-21 | Chatbot design (rule-based, revised)        | DECIDED  |
 | D-22 | Night demand forecast                       | DECIDED  |
 | D-23 | Break-even simulator                        | DECIDED  |
 | D-24 | Query format                                | DECIDED  |
-| D-25 | Rule-based chatbot mode                     | DECIDED  |
+| D-25 | Chatbot fallback (rule-based)               | DECIDED  |
 | D-26 | Notebooks and scripts                       | DECIDED  |
 | D-27 | Reporting Q1, Q10, and Q11                  | DECIDED  |
 | D-28 | Experiment margin and store cost            | DECIDED  |
@@ -66,6 +66,10 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 | D-48 | City robustness                             | DECIDED  |
 | D-49 | Dashboard design system                     | DECIDED  |
 | D-50 | Forecast prediction intervals               | DECIDED  |
+| D-51 | Pilot recommendation                        | PROPOSED |
+| D-52 | Pilot gate 1: randomised holdout            | PROPOSED |
+| D-53 | Pilot gate 2: Mumbai cancellation cost      | PROPOSED |
+| D-54 | Pilot gate 3: store consolidation           | PROPOSED |
 
 ---
 
@@ -175,15 +179,14 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 - **Rule:** The app computes from the cleaned row-level file. No FastAPI or separate API service. Metric functions are shared with the pipeline.
 - **Depends on:** D-11, because the cleaned file must be in the public repository.
 
-## D-21. Chatbot design and model: DECIDED
+## D-21. Chatbot design: DECIDED (revised; supersedes the Gemini design)
 
-- **Rule:** Gemini API free tier, called only from the chatbot module. Models in order: `gemini-3.1-flash-lite` (primary), `gemini-3.5-flash-lite` (fallback), then rule-based mode with no model, then dashboard only.
-- **Keys:** One key in one Google Cloud project. Quotas are per project, so more keys do not add quota, and extra projects are not used to get more free quota.
-- **Kill switch:** `CHATBOT_ENABLED = false` in Streamlit secrets disables all model calls.
-- **Data sent:** question text and the function results needed for the answer only. No raw rows, IDs, or keys.
-- **Limits:** 10 questions per session, 300 characters per question, 5 seconds between questions, 200 model calls per day globally, 20-second timeout, one retry.
-- **Billing:** No billing account on the key's project. Any request to enable billing stops the work and goes to the project owner.
-- **Verify:** Free-tier status and rate limits in Google AI Studio before deployment and before submission.
+- **Rule:** A rule-based chatbot. No language model, no API key, no network call, and no data sent to any third party.
+- **Mechanism:** Keyword and phrase rules map each question to one approved question type in `dashboard/chat_rules.py`. Each type calls the same function the dashboard uses, or reads a file in `outputs/`. The bot never generates a number.
+- **Scope:** Data analysis and the night demand forecast for this dataset only. Everything else is declined, with two example questions the bot can answer.
+- **Limits:** 300 characters per input. Inputs are never executed, never passed to a shell, and never used to build file paths. Nothing is stored beyond the browser session.
+- **Withdrawn:** The Gemini models, free-tier quotas and limits, the `CHATBOT_ENABLED` kill switch, the API key handling, and the data-sharing disclosure. None of these apply.
+- **Verify:** Each approved question returns the dashboard's value at default filters. Off-topic and rule-breaking inputs are declined, and each result is recorded.
 
 ## D-22. Night demand forecast: DECIDED
 
@@ -199,10 +202,9 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 
 - **Rule:** The 12 questions are answered with one SQL file per question in `sql/`, run by DuckDB over the cleaned Parquet file. The pipeline and dashboard must return the same numbers.
 
-## D-25. Rule-based chatbot mode: DECIDED
+## D-25. Chatbot fallback: DECIDED (revised)
 
-- **Rule:** When the model is off or unavailable, a keyword and template matcher answers the approved question types using the same functions. No model call and no network call. Labelled "Rule-based answers (no AI)".
-- **Verify:** Every approved question type returns the same number in model mode and rule-based mode.
+- **Rule:** The chatbot is rule-based from the start, so there is no model to fall back from. If no rule matches, the bot lists the questions it can answer and never guesses. The dashboard works fully without the chatbot.
 
 ## D-26. Notebooks and scripts: DECIDED
 
@@ -309,6 +311,7 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 
 - **Finding (Stage 4):** The weekly lift decays from +0.029 (L1) to zero (L8).
 - **Rule:** The memo reports the L8 weekly effect beside the eight-week average. The average is not presented alone. Stage 5 tests whether the decay continues, stabilises, or reverses, and reports what the eight weeks can and cannot show.
+- **Stage 5 result:** The weekly lift trend is declining (L1 to L8: −0.003375 per week, p < 0.0001; L2 to L8: −0.002640 per week). The convergence reflects both a fall in free-delivery orders and a small rise in control orders. Eight weeks cannot show whether the effect settles at zero or reverses.
 
 ## D-45. Decision metric: DECIDED
 
@@ -320,12 +323,14 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 
 ## D-47. Margin decomposition check: DECIDED
 
-- **Rule:** Stage 5 verifies that the weekly margin loss is explained by the exact identity `ΔCM_per_user = -25*ctrl_ord + Δord*CM_ex_fee_ctrl + fd_ord*(CM_ex_fee_fd - CM_ex_fee_ctrl)` within `±₹0.01/user` (verified PASS across all 8 weeks L1–L8, max residual `1e-06`).
+- **Rule:** The weekly margin gap approximately equals −₹25 × control night orders per assigned customer. The residual is the margin earned on incremental orders plus small mix differences. The exact identity is `ΔCM_per_user = -25*ctrl_ord + Δord*CM_ex_fee_ctrl + fd_ord*(CM_ex_fee_fd - CM_ex_fee_ctrl)`, which must hold within ±₹0.01 per user. Stage 5 result: all eight weeks pass, with a maximum residual of 1e-06. The residual falls to zero by L8, when the incremental orders disappear.
+- **Wording for the memo:** "Approximately equals, with the residual being margin earned on incremental orders."
 
 ## D-48. City robustness and the pilot recommendation: DECIDED
 
-- **Finding (Stage 5):** Bengaluru stays above break-even under every sensitivity. Mumbai flips below break-even under D-17a (cancelled night orders cost INR 65) and sits 40 orders above it under strict fee reversal.
+- **Finding (Stage 5):** Bengaluru stays above break-even under every sensitivity. Mumbai flips below break-even under D-17a (+193 orders short on the unified all-cancelled basis: all 379 cancelled spread over 8,973 delivered night orders at ₹65 each) and sits 40 orders above it under strict fee reversal.
 - **Rule:** The memo classifies Bengaluru as robust and Mumbai as conditional. Hyderabad and Gurugram remain below break-even under every scenario. No recommendation claims Mumbai breaks even unless the D-17 question is resolved.
+- **Basis note:** On the unified all-cancelled basis (all 379 cancelled Mumbai night orders spread over all 8,973 delivered Mumbai night orders, `ceil(cost / margin) − actual`), the D-17a shortfall is **+193 orders** (`ceil(515,200 / 56.213280) − 8,973 = 9,166 − 8,973`), computed from one code path in `src/pilot_thresholds.py` and `src/validate.py` (see D-53).
 
 ## D-49. Dashboard design system: DECIDED (revised from Zippto logo)
 
@@ -347,3 +352,33 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 
 - **Rule:** Report indicative empirical prediction intervals (80% and 95%) for horizon weeks 1 and 2 (`hw1`, `hw2`) only, with empirical backtest coverage (`n=14` per week) shown beside the chart. Horizon weeks 3 and 4 (`hw3`, `hw4`) are reported as **point forecasts only** (`not_estimated`, no extrapolated intervals).
 - **Window:** Label the forecast window (`2026-11-23` to `2026-12-20 IST`, 28 nights) explicitly as **beyond dataset, no actuals** in both `forecast_4week.csv` and the dashboard.
+
+## D-51. Pilot recommendation: PROPOSED
+
+- **Recommendation:** Pilot. End the free night fee and charge ₹25 at night in Bengaluru and Mumbai, under the randomised holdout in D-52. Bengaluru is robust (D-48). Mumbai is conditional on D-53. Hyderabad and Gurugram are consolidated from four stores to two only if the holdout confirms the ₹25 fee holds demand (D-54).
+- **Reason:** Free night delivery costs about ₹12.73 per assigned customer before store cost, and the cost grows each week. Both control-base and blended-base results support ending the free fee. Hyderabad and Gurugram are below break-even in every scenario. The order lift fades to zero by L8, so it cannot justify the subsidy.
+- **Alternatives considered:** Keep (not supported by the evidence). Kill all midnight to 04:00 delivery (too blunt, since Bengaluru clears its store cost at ₹25).
+- **Owner to confirm.**
+
+## D-52. Pilot gate 1: randomised holdout: PROPOSED
+
+- **Design:** Bengaluru and Mumbai only, for six complete weeks (42 nights, Monday to Sunday). Half of assigned customers keep the ₹0 night fee and half pay ₹25. Evaluated on incremental contribution per assigned customer before fixed store cost (D-45).
+- **Kill criteria:** End the ₹0 arm if the incremental margin before store cost stays negative, with the 95% bootstrap CI upper bound below zero. Pause a city's night shift if its observed six-week net night contribution after the ₹2,300 per store-night cost is below zero.
+- **What it can prove:** The causal difference in margin, order frequency and repeat ordering between ₹0 and ₹25 over six weeks, and whether the ₹0 lift persists past the novelty period.
+- **What it cannot prove:** Retention beyond week six, the exact saving from store exits, or demand in Hyderabad and Gurugram, which are not in the test.
+- **Owner to confirm.**
+
+## D-53. Pilot gate 2: Mumbai cancellation cost: PROPOSED
+
+- **Finding:** Mumbai's delivered-only margin is 234 orders above break-even at ₹25 (control margin base, ₹5,15,200 fixed store cost). Spreading the ₹13,836.76 surplus over all 379 cancelled Mumbai night orders (159 control + 220 free_delivery) yields the single break-even cancellation-cost threshold of **₹36.51 per cancelled night order**. On that same unified all-cancelled basis, charging ₹65 per cancelled order flips Mumbai to **+193 orders below break-even** (`ceil(515,200 / 56.213280) − 8,973 = 9,166 − 8,973 = +193`).
+- **Data gap:** The project files contain no rider payout ledger, so the cancellation cost cannot be measured from existing data.
+- **Rule:** Replace the gate with a two-week prospective audit by Operations and Finance, logging the actual rider payout and packaging write-off per cancelled night order in Mumbai. Consolidate or pause Mumbai's night stores if the actual cost is at or above ₹36.51.
+- **Convention:** Integer break-even figures use `ceil(cost / margin)`, the first whole order count that covers the cost. Gaps are break-even minus actual orders, so negative means above break-even. Use this throughout.
+- **Owner to confirm.**
+
+## D-54. Pilot gate 3: store consolidation: PROPOSED
+
+- **Basis:** Two night-enabled stores per city cost ₹2,57,600 per city over eight weeks (2 stores × 56 nights × ₹2,300). Break-even at two stores: Hyderabad 4,217 orders, Gurugram 4,438 orders (ceiling convention, control margin). Current actual orders are 5,061 and 5,239, so both would be above break-even if demand held.
+- **Rule:** Consolidate to two stores only if the D-52 holdout shows at least 90% of L8 control order pace retained at ₹25. Pause night delivery in a city fully if, after six weeks at two stores, its cumulative net night contribution is below zero, or its on-time rate falls more than 5 percentage points below the L8 control rate.
+- **Assumption:** Break-even at two stores assumes demand holds after consolidation. The holdout must test this before any store change.
+- **Owner to confirm.**

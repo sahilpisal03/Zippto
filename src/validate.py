@@ -418,8 +418,10 @@ def main() -> None:
             m_ct = float(c_ct["cm_before_store"].mean()) - f_ct
             m_bl = float(c_all["cm_before_store"].mean()) - f_bl
         elif scenario_key == "D-17a":
-            m_ct = float(c_ct["cm_before_store"].mean()) - (c_canc_ct * (night_rider_cost + pkg_cost) / len(c_ct))
-            m_bl = float(c_all["cm_before_store"].mean()) - (c_canc_all * (night_rider_cost + pkg_cost) / n_c)
+            # Unified all-cancelled basis (D-53): all cancelled night orders in city spread over all delivered night orders in city
+            canc_cost_per_del = (c_canc_all * (night_rider_cost + pkg_cost)) / n_c
+            m_ct = float(c_ct["cm_before_store"].mean()) - canc_cost_per_del
+            m_bl = float(c_all["cm_before_store"].mean()) - canc_cost_per_del
         else:
             raise ValueError(scenario_key)
 

@@ -1,0 +1,23 @@
+gate,metric,cost_basis,value,formula,notes,script
+Gate_2,rider_payout_ledger_exists,inventory,False,scan data/raw/ filenames,"raw_files=DATA_README.md,cost_rider_by_hour.csv,cost_sheet.json,customers.csv,experiment_assignment.csv,orders.csv,riders.csv,stores.csv",src/pilot_thresholds.py
+Gate_2,mumbai_ctrl_cm_before_store_per_order_inr,control_margin_4stores,58.958739,"mean(cm_before_store | Mumbai, night, control, delivered)",,src/pilot_thresholds.py
+Gate_2,mumbai_delivered_night_orders_all,control_margin_4stores,8973,"count(Mumbai, night, delivered, L1-L8)",,src/pilot_thresholds.py
+Gate_2,mumbai_delivered_night_orders_ctrl,control_margin_4stores,4067,"count(Mumbai, night, delivered, control, L1-L8)",,src/pilot_thresholds.py
+Gate_2,mumbai_gap_headline_delivered_only,control_margin_4stores,-234,ceil(515200 / m_ctrl) - n_mum_del,negative=ABOVE_BE; ceil(8738.32)=8739; 8739-8973=-234,src/pilot_thresholds.py
+Gate_2,mumbai_gap_d17a_all_canc_65,control_margin_4stores_all_canc,193,ceil(515200 / (m_ctrl - (n_mum_canc_all*65)/n_mum_del)) - n_mum_del,all 379 cancelled spread over all 8973 delivered; ceil(9165.09)=9166; 9166-8973=+193,src/pilot_thresholds.py
+Gate_2,mumbai_surplus_margin_inr,control_margin_4stores,13836.76,n_mum_del * m_ctrl - 515200,,src/pilot_thresholds.py
+Gate_2,mumbai_cancelled_night_orders_all,actual_count,379,"count(Mumbai, night, cancelled, L1-L8)",control=159 + free_delivery=220 = 379,src/pilot_thresholds.py
+Gate_2,mumbai_cancelled_night_orders_ctrl,actual_count,159,"count(Mumbai, night, cancelled, control, L1-L8)",,src/pilot_thresholds.py
+Gate_2,mumbai_cancelled_night_orders_fd,actual_count,220,"count(Mumbai, night, cancelled, free_delivery, L1-L8)",,src/pilot_thresholds.py
+Gate_2,mumbai_canc_cost_threshold_all_canc_inr,control_margin_4stores_all_canc,36.51,surplus_inr / n_mum_canc_all,13836.76 / 379 = ₹36.51 (single D-53 threshold),src/pilot_thresholds.py
+Gate_2,confirm_234_and_193_same_cost_basis,control_margin_4stores_all_canc,True,gap_base==-234 and gap_d17a_all==193,"Both use control margin base and ₹515,200 fixed store cost",src/pilot_thresholds.py
+Gate_3,hyderabad_ctrl_cm_before_store_per_order_inr,control_margin_2stores,61.099417,"mean(cm_before_store | Hyderabad, night, control, delivered)",,src/pilot_thresholds.py
+Gate_3,hyderabad_current_night_orders_L1_L8,control_margin_2stores,5061,"count(Hyderabad, night, delivered, L1-L8)",,src/pilot_thresholds.py
+Gate_3,hyderabad_breakeven_orders_4_stores,control_margin_4stores,8433,ceil(515200 / m_ctrl),,src/pilot_thresholds.py
+Gate_3,hyderabad_breakeven_orders_2_stores,control_margin_2stores,4217,ceil(257600 / m_ctrl),"50% store cost = ₹257,600 per 8 weeks (2 stores x 56 nights x ₹2,300)",src/pilot_thresholds.py
+Gate_3,hyderabad_gap_at_2_stores_current_vol,control_margin_2stores,-844,be_2 - current_orders,negative=ABOVE_BE (surplus) if demand stays constant,src/pilot_thresholds.py
+Gate_3,gurugram_ctrl_cm_before_store_per_order_inr,control_margin_2stores,58.056871,"mean(cm_before_store | Gurugram, night, control, delivered)",,src/pilot_thresholds.py
+Gate_3,gurugram_current_night_orders_L1_L8,control_margin_2stores,5239,"count(Gurugram, night, delivered, L1-L8)",,src/pilot_thresholds.py
+Gate_3,gurugram_breakeven_orders_4_stores,control_margin_4stores,8875,ceil(515200 / m_ctrl),,src/pilot_thresholds.py
+Gate_3,gurugram_breakeven_orders_2_stores,control_margin_2stores,4438,ceil(257600 / m_ctrl),"50% store cost = ₹257,600 per 8 weeks (2 stores x 56 nights x ₹2,300)",src/pilot_thresholds.py
+Gate_3,gurugram_gap_at_2_stores_current_vol,control_margin_2stores,-801,be_2 - current_orders,negative=ABOVE_BE (surplus) if demand stays constant,src/pilot_thresholds.py

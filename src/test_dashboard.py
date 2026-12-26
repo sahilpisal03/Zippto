@@ -66,18 +66,22 @@ def main() -> None:
     assert (hw34["interval_source"] == "not_estimated").all()
     assert hw34["pi80_lo"].isna().all() and hw34["pi95_hi"].isna().all()
 
-    # 6. Headless AppTest across all 6 renamed pages
+    # 6. Headless AppTest across all 8 pages (including Ask Data)
     from streamlit.testing.v1 import AppTest
 
-    pages = ["Answer", "Economics", "Experiment", "Compare", "Forecast", "Simulator", "Method"]
+    pages = ["Answer", "Economics", "Experiment", "Compare", "Forecast", "Simulator", "Ask Data", "Method"]
     at = AppTest.from_file(str(ROOT / "dashboard" / "app.py"), default_timeout=60)
     at.run()
     assert not at.exception, f"Answer exception: {at.exception}"
     for p_name in pages[1:]:
         at.sidebar.radio[0].set_value(p_name).run()
         assert not at.exception, f"Page '{p_name}' exception: {at.exception}"
+        if p_name == "Ask Data":
+            at.text_input[0].set_value("What is the night margin per order?").run()
+            at.button[0].click().run()
+            assert not at.exception, f"Ask Data submit exception: {at.exception}"
 
-    print("ALL 7-PAGE DASHBOARD & SIMULATOR SMOKE TESTS PASSED (exact match to metrics_summary.csv).")
+    print("ALL 8-PAGE DASHBOARD, SIMULATOR & ASK DATA SMOKE TESTS PASSED (exact match to metrics_summary.csv).")
 
 
 if __name__ == "__main__":
