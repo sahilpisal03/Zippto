@@ -14,50 +14,56 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 
 ## Summary
 
-| ID   | Topic                                       | Status  |
-| ---- | ------------------------------------------- | ------- |
-| D-01 | GMV                                         | DECIDED |
-| D-02 | Net revenue and delivery fee                | DECIDED |
-| D-03 | Hour bands                                  | DECIDED |
-| D-04 | Night store cost: which store-nights        | DECIDED |
-| D-05 | Repeat rate (Q8)                            | DECIDED |
-| D-06 | On-time (Q5)                                | DECIDED |
-| D-07 | Duplicate rule                              | DECIDED |
-| D-08 | Timezone conversion                         | DECIDED |
-| D-09 | Conversion (M4)                             | DECIDED |
-| D-10 | Week 1 and analysis end date                | DECIDED |
-| D-11 | Dataset in public repository                | DECIDED |
-| D-12 | Row count reporting                         | DECIDED |
-| D-13 | Dashboard tool and hosting                  | DECIDED |
-| D-14 | Refunds in margin                           | DECIDED |
-| D-15 | Test rows                                   | DECIDED |
-| D-16 | Experiment treatment                        | DECIDED |
-| D-17 | Cost per order                              | DECIDED |
-| D-18 | City standardisation                        | DECIDED |
-| D-19 | Night store cost under filters              | DECIDED |
-| D-20 | Dashboard computation                       | DECIDED |
-| D-21 | Chatbot design and model                    | DECIDED |
-| D-22 | Night demand forecast                       | DECIDED |
-| D-23 | Break-even simulator                        | DECIDED |
-| D-24 | Query format                                | DECIDED |
-| D-25 | Rule-based chatbot mode                     | DECIDED |
-| D-26 | Notebooks and scripts                       | DECIDED |
-| D-27 | Reporting Q1, Q10, and Q11                  | DECIDED |
-| D-28 | Experiment margin and store cost            | DECIDED |
-| D-29 | Comparison window for Night vs Day          | DECIDED |
-| D-30 | Statistical tests and multiple comparisons  | DECIDED |
-| D-31 | Novelty and spillover checks                | DECIDED |
-| D-32 | Deduplication keys                          | DECIDED |
-| D-33 | Forecast evaluation                         | DECIDED |
-| D-34 | Test rows matched only by customer ID       | DECIDED |
-| D-35 | Refund reversal in contribution margin      | DECIDED |
-| D-36 | Experiment balance and covariate adjustment | DECIDED |
-| D-37 | Refund basis check                          | DECIDED |
-| D-38 | On-time comparison across bands             | DECIDED |
-| D-39 | Pre-treatment GMV difference                | DECIDED |
-| D-40 | Period labels                               | DECIDED |
-| D-41 | Explaining DiD results                      | DECIDED |
-| D-42 | Stage 4 estimation and inference            | DECIDED |
+| ID   | Topic                                       | Status   |
+| ---- | ------------------------------------------- | -------- |
+| D-01 | GMV                                         | DECIDED  |
+| D-02 | Net revenue and delivery fee                | DECIDED  |
+| D-03 | Hour bands                                  | DECIDED  |
+| D-04 | Night store cost: which store-nights        | DECIDED  |
+| D-05 | Repeat rate (Q8)                            | DECIDED  |
+| D-06 | On-time (Q5)                                | DECIDED  |
+| D-07 | Duplicate rule                              | DECIDED  |
+| D-08 | Timezone conversion                         | DECIDED  |
+| D-09 | Conversion (M4)                             | DECIDED  |
+| D-10 | Week 1 and analysis end date                | DECIDED  |
+| D-11 | Dataset in public repository                | DECIDED  |
+| D-12 | Row count reporting                         | DECIDED  |
+| D-13 | Dashboard tool and hosting                  | DECIDED  |
+| D-14 | Refunds in margin                           | DECIDED  |
+| D-15 | Test rows                                   | DECIDED  |
+| D-16 | Experiment treatment                        | DECIDED  |
+| D-17 | Cost per order                              | DECIDED  |
+| D-18 | City standardisation                        | DECIDED  |
+| D-19 | Night store cost under filters              | DECIDED  |
+| D-20 | Dashboard computation                       | DECIDED  |
+| D-21 | Chatbot design and model                    | DECIDED  |
+| D-22 | Night demand forecast                       | DECIDED  |
+| D-23 | Break-even simulator                        | DECIDED  |
+| D-24 | Query format                                | DECIDED  |
+| D-25 | Rule-based chatbot mode                     | DECIDED  |
+| D-26 | Notebooks and scripts                       | DECIDED  |
+| D-27 | Reporting Q1, Q10, and Q11                  | DECIDED  |
+| D-28 | Experiment margin and store cost            | DECIDED  |
+| D-29 | Comparison window for Night vs Day          | DECIDED  |
+| D-30 | Statistical tests and multiple comparisons  | DECIDED  |
+| D-31 | Novelty and spillover checks                | DECIDED  |
+| D-32 | Deduplication keys                          | DECIDED  |
+| D-33 | Forecast evaluation                         | DECIDED  |
+| D-34 | Test rows matched only by customer ID       | DECIDED  |
+| D-35 | Refund reversal in contribution margin      | DECIDED  |
+| D-36 | Experiment balance and covariate adjustment | DECIDED  |
+| D-37 | Refund basis check                          | DECIDED  |
+| D-38 | On-time comparison across bands             | DECIDED  |
+| D-39 | Pre-treatment GMV difference                | DECIDED  |
+| D-40 | Period labels                               | DECIDED  |
+| D-41 | Explaining DiD results                      | DECIDED  |
+| D-42 | Stage 4 estimation and inference            | DECIDED  |
+| D-43 | DiD status                                  | PROPOSED |
+| D-44 | Novelty and headline                        | PROPOSED |
+| D-45 | Decision metric                             | PROPOSED |
+| D-46 | Break-even base                             | PROPOSED |
+| D-47 | Margin decomposition check                  | PROPOSED |
+| D-48 | City robustness                             | PROPOSED |
 
 ---
 
@@ -89,7 +95,7 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 ## D-05. Repeat rate (Q8): DECIDED
 
 - **Headline:** Of customers with at least one delivered night order since launch, the share with two or more delivered night orders since launch.
-- **Also report, clearly labelled:** (a) two or more delivered orders of any kind since launch; (b) two or more orders after the customer's first night order.
+- **Also report, clearly labelled:** (a) two or more delivered orders of any kind since launch; (b) at least one further delivered order after the first night order.
 - **Reason:** The metric is the night repeat rate. The any-order version mostly measures day ordering. The Q8 answer table shows all three with their definitions.
 
 ## D-06. On-time (Q5): DECIDED
@@ -291,3 +297,36 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 - **Cross-check:** OLS with HC0 robust SEs, for D-36 adjusted estimates only.
 - **Pre-trend test:** A linear slope of the treatment-by-period interaction over P1 to P8, with its CI. Non-rejection is reported as "no detectable pre-trend", not as proof of parallel trends. With eight weeks, power is limited, so the report says so.
 - **Multiple testing:** Holm correction within each family: headline metrics, city-level tests, and spillover metrics are separate families.
+
+## D-43. Difference-in-differences status: PROPOSED
+
+- **Finding (Stage 4):** Orders and GMV per customer show detectable pre-trends (P1 to P8, p = 0.033 and 0.020).
+- **Rule:** The DiD is reported as sensitivity only. The headline post-period estimate is the D-36 covariate-adjusted ITT estimate. The memo states that the parallel-trends assumption is not supported.
+- **Owner to confirm.**
+
+## D-44. Novelty and the headline: PROPOSED
+
+- **Finding (Stage 4):** The weekly lift decays from +0.029 (L1) to zero (L8).
+- **Rule:** The memo reports the L8 weekly effect beside the eight-week average. The average is not presented alone. Stage 5 tests whether the decay continues, stabilises, or reverses, and reports what the eight weeks can and cannot show.
+- **Owner to confirm.**
+
+## D-45. Decision metric: PROPOSED
+
+- **Rule:** The decision is based on incremental contribution per assigned customer, before the fixed store cost (D-28), since free delivery changes the margin per order as well as the order count. Order lift is reported as a driver, not as the outcome.
+- **Owner to confirm.**
+
+## D-46. Break-even base: PROPOSED
+
+- **Rule:** Break-even on the control base answers "should the INR 25 night fee stay?" Break-even on the blended base answers "is the current free-delivery arrangement profitable?" The memo reports both, each labelled with the question it answers.
+- **Owner to confirm.**
+
+## D-47. Margin decomposition check: PROPOSED
+
+- **Rule:** Stage 5 verifies that the weekly margin loss is explained by the fee waiver times control-level night orders per assigned customer, using the weekly data. If the decomposition does not hold within a stated tolerance, the memo's causal explanation is withdrawn until explained.
+- **Owner to confirm.**
+
+## D-48. City robustness and the pilot recommendation: PROPOSED
+
+- **Finding (Stage 5):** Bengaluru stays above break-even under every sensitivity. Mumbai flips below break-even under D-17a (cancelled night orders cost INR 65) and sits 40 orders above it under strict fee reversal.
+- **Rule:** The memo classifies Bengaluru as robust and Mumbai as conditional. Hyderabad and Gurugram remain below break-even under every scenario. No recommendation claims Mumbai breaks even unless the D-17 question is resolved.
+- **Owner to confirm.**

@@ -1,0 +1,42 @@
+# Period labels (D-40): L1-L8 post-launch (2026-09-28..2026-11-22 IST).
+# D-47 exact identity: ΔCM_per_user = -25*ctrl_ord + Δord*CM_ex_fee_ctrl + fd_ord*(CM_ex_fee_fd - CM_ex_fee_ctrl), tolerance ±₹0.01.
+# D-44 convergence: Holm-Bonferroni family = weekly_convergence_L1_L8; note both FD decline and Ctrl uptick drive L8 convergence.
+section,period_label,metric,value_a,value_b,difference,extra_1,extra_2,status,script
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_fd_night_orders_per_user,0.746706,0.746706,0.0,tol=0.0001,,PASS,src/validate.py
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_ctrl_night_orders_per_user,0.650129,0.650129,0.0,tol=0.0001,,PASS,src/validate.py
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_diff_night_orders_per_user,0.096577,0.096577,0.0,tol=0.0001,,PASS,src/validate.py
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_fd_cm_before_store_per_user,25.70806,25.70806,0.0,tol=0.01,,PASS,src/validate.py
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_ctrl_cm_before_store_per_user,38.442173,38.442173,0.0,tol=0.01,,PASS,src/validate.py
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_diff_cm_before_store_per_user,-12.734112,-12.734112,0.0,tol=0.01,,PASS,src/validate.py
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_ue_night_cm_per_order,-24.363325,-24.36,0.003325,tol=0.01,,PASS,src/validate.py
+sql_vs_python_reconciliation,L1-L8,sql_vs_py_ue_night_total_cm,-714893.0512,-714893.05,0.0012,tol=0.01,,PASS,src/validate.py
+totals_reconciliation,L1-L8,city_sum_delivered_orders_night,29343.0,29343.0,0.0,tol=0.0,sum(4 cities) vs ALL_CITIES,PASS,src/validate.py
+totals_reconciliation,L1-L8,city_sum_total_cm_night,-714893.05,-714893.05,0.0,tol=0.05,sum(4 cities) vs ALL_CITIES,PASS,src/validate.py
+totals_reconciliation,L1-L8,margin_components_sum_to_cm_night,-714893.0512,-714893.0512,0.0,tol=0.01,goods+fee-ref_rev-rider-pkg-store,PASS,src/validate.py
+cancelled_rider_id_check,L1-L8,cancelled_night_orders_with_rider_id,1253.0,1253.0,0.0,unique_riders=237,supports D-17a stress test,ALL_POPULATED,src/validate.py
+weekly_margin_decomposition_d47,L1,exact_identity_lhs_vs_rhs,-0.838024,-0.838024,0.0,fee=-1.9842; inc=0.9347; mix=0.2115,tol=0.01,PASS,src/validate.py
+weekly_margin_decomposition_d47,L2,exact_identity_lhs_vs_rhs,-1.262806,-1.262807,1e-06,fee=-1.9723; inc=0.7566; mix=-0.0471,tol=0.01,PASS,src/validate.py
+weekly_margin_decomposition_d47,L3,exact_identity_lhs_vs_rhs,-1.7814,-1.7814,0.0,fee=-2.1278; inc=0.3505; mix=-0.0042,tol=0.01,PASS,src/validate.py
+weekly_margin_decomposition_d47,L4,exact_identity_lhs_vs_rhs,-1.585892,-1.585891,1e-06,fee=-1.9759; inc=0.3866; mix=0.0033,tol=0.01,PASS,src/validate.py
+weekly_margin_decomposition_d47,L5,exact_identity_lhs_vs_rhs,-1.707001,-1.707001,0.0,fee=-2.0034; inc=0.2793; mix=0.0171,tol=0.01,PASS,src/validate.py
+weekly_margin_decomposition_d47,L6,exact_identity_lhs_vs_rhs,-1.631607,-1.631607,0.0,fee=-2.0369; inc=0.3516; mix=0.0536,tol=0.01,PASS,src/validate.py
+weekly_margin_decomposition_d47,L7,exact_identity_lhs_vs_rhs,-1.778434,-1.778434,0.0,fee=-2.0465; inc=0.2038; mix=0.0642,tol=0.01,PASS,src/validate.py
+weekly_margin_decomposition_d47,L8,exact_identity_lhs_vs_rhs,-2.148949,-2.148948,1e-06,fee=-2.1063; inc=-0.0008; mix=-0.0418,tol=0.01,PASS,src/validate.py
+weekly_orders_convergence,L1,night_orders_per_assigned_user_unadj,0.108399,0.07937,0.029029,p=0.000000; p_holm=0.000000,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,SIG_POS,src/validate.py
+weekly_orders_convergence,L2,night_orders_per_assigned_user_unadj,0.100341,0.078892,0.021449,p=0.000000; p_holm=0.000000,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,SIG_POS,src/validate.py
+weekly_orders_convergence,L3,night_orders_per_assigned_user_unadj,0.095364,0.085111,0.010253,p=0.002375; p_holm=0.009500,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,SIG_POS,src/validate.py
+weekly_orders_convergence,L4,night_orders_per_assigned_user_unadj,0.090435,0.079035,0.0114,p=0.000344; p_holm=0.002064,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,SIG_POS,src/validate.py
+weekly_orders_convergence,L5,night_orders_per_assigned_user_unadj,0.088302,0.080136,0.008166,p=0.012069; p_holm=0.036207,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,SIG_POS,src/validate.py
+weekly_orders_convergence,L6,night_orders_per_assigned_user_unadj,0.091667,0.081475,0.010192,p=0.001817; p_holm=0.009085,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,SIG_POS,src/validate.py
+weekly_orders_convergence,L7,night_orders_per_assigned_user_unadj,0.08797,0.081858,0.006112,p=0.067497; p_holm=0.134994,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,NS,src/validate.py
+weekly_orders_convergence,L8,night_orders_per_assigned_user_unadj,0.084226,0.08425,-2.4e-05,p=0.994083; p_holm=0.994083,test=bootstrap_5000_seed42; family=weekly_convergence_L1_L8,NS,src/validate.py
+weekly_convergence_trend_test,L1-L8,linear_slope_fd_minus_ctrl_per_week,-0.002908,0.000466,-0.003375,"ci=[-0.004240,-0.002518]; p=0.000000",test=bootstrap_5000_seed42; note=both FD decline & Ctrl uptick drive convergence,DECLINING,src/validate.py
+weekly_convergence_trend_test,L2-L8,linear_slope_fd_minus_ctrl_per_week,-0.002211,0.000429,-0.00264,"ci=[-0.003733,-0.001569]; p=0.000001",test=bootstrap_5000_seed42; note=both FD decline & Ctrl uptick drive convergence,DECLINING,src/validate.py
+stage5_signoff_checklist,L1-L8,12_questions,1.0,1.0,0.0,outputs/answers.csv & answers.md,12/12 answered; Q12 bidirectional check PASSED,COVERED,src/validate.py
+stage5_signoff_checklist,L1-L8,M1_randomisation_SRM,1.0,1.0,0.0,outputs/experiment/experiment_srm.csv,p=0.3389 (no SRM),COVERED,src/validate.py
+stage5_signoff_checklist,L1-L8,M2_night_orders_frequency,1.0,1.0,0.0,outputs/experiment/experiment_headline.csv,ITT night orders/user +14.89% adj,COVERED,src/validate.py
+stage5_signoff_checklist,L1-L8,M3_AOV,1.0,1.0,0.0,outputs/experiment/experiment_conditional.csv,Conditional AOV (selection-bias warning),COVERED,src/validate.py
+stage5_signoff_checklist,L1-L8,M4_conversion,1.0,1.0,0.0,outputs/experiment/experiment_conversion.csv,Night conversion +0.35 pp (p_holm=0.3773),COVERED,src/validate.py
+stage5_signoff_checklist,L1-L8,M5_contribution_margin,1.0,1.0,0.0,outputs/experiment/experiment_headline.csv,D-45 CM before store cost -₹12.75/user adj,COVERED,src/validate.py
+stage5_signoff_checklist,L1-L8,M6_repeat_retention,1.0,1.0,0.0,outputs/sensitivity.csv,D-05 all 3 definitions reported,COVERED,src/validate.py
+stage5_signoff_checklist,L1-L8,M7_novelty_spillover,1.0,1.0,0.0,outputs/experiment/experiment_novelty.csv & spillover.csv,L1 vs L2-L8 interaction + day/late separate,COVERED,src/validate.py
