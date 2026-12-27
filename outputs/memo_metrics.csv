@@ -1,0 +1,20 @@
+section,metric,value,formula,script
+subsidy,fd_assigned_users,21098.0,experiment_srm.csv:free_delivery_n,src/memo_metrics.py
+subsidy,fd_night_delivered_orders,15754.0,"count(delivered, L1-L8, night, free_delivery)",src/memo_metrics.py
+subsidy,gross_fee_waived_8w_inr,393850.0,fd_night_delivered_orders * 25,src/memo_metrics.py
+subsidy,net_cm_subsidy_cost_8w_unadj_inr,-268664.29,fd_assigned_users * unadj_d45_cm_diff,src/memo_metrics.py
+subsidy,net_cm_subsidy_cost_8w_d36_adj_inr,-268989.75,fd_assigned_users * d36_adj_d45_cm_diff,src/memo_metrics.py
+baseline_bm,ben_mum_fd_assigned_users,13642.0,BEN + MUM fd_n from experiment_by_city.csv,src/memo_metrics.py
+baseline_bm,ben_mum_ctrl_assigned_users,13373.0,BEN + MUM ctrl_n from experiment_by_city.csv,src/memo_metrics.py
+baseline_bm,ben_mum_l8_ctrl_orders_per_user_wk,0.08756,L8 BEN+MUM ctrl night delivered / ben_mum_ctrl_assigned_users,src/memo_metrics.py
+baseline_bm,ben_mum_l8_ctrl_ontime_pct,79.59,"mean(is_on_time | L8, BEN+MUM, ctrl, night, delivered) * 100",src/memo_metrics.py
+pilot_exposure,gate1_holdout_6w_est_cost_l1_l8_avg_inr,130289.07,ben_mum_fd_assigned_users * |unadj_d45_cm_diff| * 6/8,src/memo_metrics.py
+pilot_exposure,gate1_holdout_6w_est_cost_l8_runrate_inr,175895.77,ben_mum_fd_assigned_users * |L8_cm_diff| * 6,src/memo_metrics.py
+pilot_exposure,hyd_gur_interim_6w_loss_ctrl_inr,-312747.42,"HYD+GUR control-margin 8w net night CM * 6/8 (4 stores, ₹25 fee)",src/memo_metrics.py
+pilot_exposure,hyd_gur_interim_6w_loss_blended_inr,-417691.74,"HYD+GUR blended 8w net night CM * 6/8 (4 stores, FD+Ctrl)",src/memo_metrics.py
+pilot_exposure,combined_6w_pilot_exposure_l1_l8_avg_inr,443036.49,gate1_6w_avg + |hyd_gur_interim_6w_loss_ctrl_inr|,src/memo_metrics.py
+pilot_exposure,combined_6w_pilot_exposure_l8_runrate_inr,488643.19,gate1_6w_l8 + |hyd_gur_interim_6w_loss_ctrl_inr|,src/memo_metrics.py
+gate3_buffer,hyd_orders_at_90pct_retention,4554.0,floor(5061 * 0.90),src/memo_metrics.py
+gate3_buffer,hyd_surplus_above_2store_be_at_90pct,337.0,hyd_orders_at_90pct - 4217,src/memo_metrics.py
+gate3_buffer,gur_orders_at_90pct_retention,4715.0,floor(5239 * 0.90),src/memo_metrics.py
+gate3_buffer,gur_surplus_above_2store_be_at_90pct,277.0,gur_orders_at_90pct - 4438,src/memo_metrics.py

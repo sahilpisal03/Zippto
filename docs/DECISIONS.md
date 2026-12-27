@@ -14,62 +14,62 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 
 ## Summary
 
-| ID   | Topic                                       | Status   |
-| ---- | ------------------------------------------- | -------- |
-| D-01 | GMV                                         | DECIDED  |
-| D-02 | Net revenue and delivery fee                | DECIDED  |
-| D-03 | Hour bands                                  | DECIDED  |
-| D-04 | Night store cost: which store-nights        | DECIDED  |
-| D-05 | Repeat rate (Q8)                            | DECIDED  |
-| D-06 | On-time (Q5)                                | DECIDED  |
-| D-07 | Duplicate rule                              | DECIDED  |
-| D-08 | Timezone conversion                         | DECIDED  |
-| D-09 | Conversion (M4)                             | DECIDED  |
-| D-10 | Week 1 and analysis end date                | DECIDED  |
-| D-11 | Dataset in public repository                | DECIDED  |
-| D-12 | Row count reporting                         | DECIDED  |
-| D-13 | Dashboard tool and hosting                  | DECIDED  |
-| D-14 | Refunds in margin                           | DECIDED  |
-| D-15 | Test rows                                   | DECIDED  |
-| D-16 | Experiment treatment                        | DECIDED  |
-| D-17 | Cost per order                              | DECIDED  |
-| D-18 | City standardisation                        | DECIDED  |
-| D-19 | Night store cost under filters              | DECIDED  |
-| D-20 | Dashboard computation                       | DECIDED  |
-| D-21 | Chatbot design (rule-based, revised)        | DECIDED  |
-| D-22 | Night demand forecast                       | DECIDED  |
-| D-23 | Break-even simulator                        | DECIDED  |
-| D-24 | Query format                                | DECIDED  |
-| D-25 | Chatbot fallback (rule-based)               | DECIDED  |
-| D-26 | Notebooks and scripts                       | DECIDED  |
-| D-27 | Reporting Q1, Q10, and Q11                  | DECIDED  |
-| D-28 | Experiment margin and store cost            | DECIDED  |
-| D-29 | Comparison window for Night vs Day          | DECIDED  |
-| D-30 | Statistical tests and multiple comparisons  | DECIDED  |
-| D-31 | Novelty and spillover checks                | DECIDED  |
-| D-32 | Deduplication keys                          | DECIDED  |
-| D-33 | Forecast evaluation                         | DECIDED  |
-| D-34 | Test rows matched only by customer ID       | DECIDED  |
-| D-35 | Refund reversal in contribution margin      | DECIDED  |
-| D-36 | Experiment balance and covariate adjustment | DECIDED  |
-| D-37 | Refund basis check                          | DECIDED  |
-| D-38 | On-time comparison across bands             | DECIDED  |
-| D-39 | Pre-treatment GMV difference                | DECIDED  |
-| D-40 | Period labels                               | DECIDED  |
-| D-41 | Explaining DiD results                      | DECIDED  |
-| D-42 | Stage 4 estimation and inference            | DECIDED  |
-| D-43 | DiD status                                  | DECIDED  |
-| D-44 | Novelty and headline                        | DECIDED  |
-| D-45 | Decision metric                             | DECIDED  |
-| D-46 | Break-even base                             | DECIDED  |
-| D-47 | Margin decomposition check                  | DECIDED  |
-| D-48 | City robustness                             | DECIDED  |
-| D-49 | Dashboard design system                     | DECIDED  |
-| D-50 | Forecast prediction intervals               | DECIDED  |
-| D-51 | Pilot recommendation                        | PROPOSED |
-| D-52 | Pilot gate 1: randomised holdout            | PROPOSED |
-| D-53 | Pilot gate 2: Mumbai cancellation cost      | PROPOSED |
-| D-54 | Pilot gate 3: store consolidation           | PROPOSED |
+| ID   | Topic                                       | Status  |
+| ---- | ------------------------------------------- | ------- |
+| D-01 | GMV                                         | DECIDED |
+| D-02 | Net revenue and delivery fee                | DECIDED |
+| D-03 | Hour bands                                  | DECIDED |
+| D-04 | Night store cost: which store-nights        | DECIDED |
+| D-05 | Repeat rate (Q8)                            | DECIDED |
+| D-06 | On-time (Q5)                                | DECIDED |
+| D-07 | Duplicate rule                              | DECIDED |
+| D-08 | Timezone conversion                         | DECIDED |
+| D-09 | Conversion (M4)                             | DECIDED |
+| D-10 | Week 1 and analysis end date                | DECIDED |
+| D-11 | Dataset in public repository                | DECIDED |
+| D-12 | Row count reporting                         | DECIDED |
+| D-13 | Dashboard tool and hosting                  | DECIDED |
+| D-14 | Refunds in margin                           | DECIDED |
+| D-15 | Test rows                                   | DECIDED |
+| D-16 | Experiment treatment                        | DECIDED |
+| D-17 | Cost per order                              | DECIDED |
+| D-18 | City standardisation                        | DECIDED |
+| D-19 | Night store cost under filters              | DECIDED |
+| D-20 | Dashboard computation                       | DECIDED |
+| D-21 | Chatbot design (rule-based, revised)        | DECIDED |
+| D-22 | Night demand forecast                       | DECIDED |
+| D-23 | Break-even simulator                        | DECIDED |
+| D-24 | Query format                                | DECIDED |
+| D-25 | Chatbot fallback (rule-based)               | DECIDED |
+| D-26 | Notebooks and scripts                       | DECIDED |
+| D-27 | Reporting Q1, Q10, and Q11                  | DECIDED |
+| D-28 | Experiment margin and store cost            | DECIDED |
+| D-29 | Comparison window for Night vs Day          | DECIDED |
+| D-30 | Statistical tests and multiple comparisons  | DECIDED |
+| D-31 | Novelty and spillover checks                | DECIDED |
+| D-32 | Deduplication keys                          | DECIDED |
+| D-33 | Forecast evaluation                         | DECIDED |
+| D-34 | Test rows matched only by customer ID       | DECIDED |
+| D-35 | Refund reversal in contribution margin      | DECIDED |
+| D-36 | Experiment balance and covariate adjustment | DECIDED |
+| D-37 | Refund basis check                          | DECIDED |
+| D-38 | On-time comparison across bands             | DECIDED |
+| D-39 | Pre-treatment GMV difference                | DECIDED |
+| D-40 | Period labels                               | DECIDED |
+| D-41 | Explaining DiD results                      | DECIDED |
+| D-42 | Stage 4 estimation and inference            | DECIDED |
+| D-43 | DiD status                                  | DECIDED |
+| D-44 | Novelty and headline                        | DECIDED |
+| D-45 | Decision metric                             | DECIDED |
+| D-46 | Break-even base                             | DECIDED |
+| D-47 | Margin decomposition check                  | DECIDED |
+| D-48 | City robustness                             | DECIDED |
+| D-49 | Dashboard design system                     | DECIDED |
+| D-50 | Forecast prediction intervals               | DECIDED |
+| D-51 | Pilot recommendation                        | DECIDED |
+| D-52 | Pilot gate 1: randomised holdout            | DECIDED |
+| D-53 | Pilot gate 2: Mumbai cancellation cost      | DECIDED |
+| D-54 | Pilot gate 3: store consolidation           | DECIDED |
 
 ---
 
@@ -328,9 +328,9 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 
 ## D-48. City robustness and the pilot recommendation: DECIDED
 
-- **Finding (Stage 5):** Bengaluru stays above break-even under every sensitivity. Mumbai flips below break-even under D-17a (+193 orders short on the unified all-cancelled basis: all 379 cancelled spread over 8,973 delivered night orders at ₹65 each) and sits 40 orders above it under strict fee reversal.
+- **Finding (Stage 5):** Bengaluru stays above break-even under every sensitivity. Mumbai flips below break-even under D-17a (cancelled night orders cost INR 65) and sits 40 orders above it under strict fee reversal.
 - **Rule:** The memo classifies Bengaluru as robust and Mumbai as conditional. Hyderabad and Gurugram remain below break-even under every scenario. No recommendation claims Mumbai breaks even unless the D-17 question is resolved.
-- **Basis note:** On the unified all-cancelled basis (all 379 cancelled Mumbai night orders spread over all 8,973 delivered Mumbai night orders, `ceil(cost / margin) − actual`), the D-17a shortfall is **+193 orders** (`ceil(515,200 / 56.213280) − 8,973 = 9,166 − 8,973`), computed from one code path in `src/pilot_thresholds.py` and `src/validate.py` (see D-53).
+- **Basis note:** The D-17a shortfall is +159 orders on the agent's calculation and +160 on an independent calculation with a ceiling convention. Both are below break-even. The exact integer must come from one code path, with its convention stated (see D-53).
 
 ## D-49. Dashboard design system: DECIDED (revised from Zippto logo)
 
@@ -353,32 +353,41 @@ Each entry states the rule and, where it applies, what must be verified. Approva
 - **Rule:** Report indicative empirical prediction intervals (80% and 95%) for horizon weeks 1 and 2 (`hw1`, `hw2`) only, with empirical backtest coverage (`n=14` per week) shown beside the chart. Horizon weeks 3 and 4 (`hw3`, `hw4`) are reported as **point forecasts only** (`not_estimated`, no extrapolated intervals).
 - **Window:** Label the forecast window (`2026-11-23` to `2026-12-20 IST`, 28 nights) explicitly as **beyond dataset, no actuals** in both `forecast_4week.csv` and the dashboard.
 
-## D-51. Pilot recommendation: PROPOSED
+## D-51. Pilot recommendation: DECIDED
 
 - **Recommendation:** Pilot. End the free night fee and charge ₹25 at night in Bengaluru and Mumbai, under the randomised holdout in D-52. Bengaluru is robust (D-48). Mumbai is conditional on D-53. Hyderabad and Gurugram are consolidated from four stores to two only if the holdout confirms the ₹25 fee holds demand (D-54).
 - **Reason:** Free night delivery costs about ₹12.73 per assigned customer before store cost, and the cost grows each week. Both control-base and blended-base results support ending the free fee. Hyderabad and Gurugram are below break-even in every scenario. The order lift fades to zero by L8, so it cannot justify the subsidy.
 - **Alternatives considered:** Keep (not supported by the evidence). Kill all midnight to 04:00 delivery (too blunt, since Bengaluru clears its store cost at ₹25).
-- **Owner to confirm.**
+- **Owner approval:** Approved by the project owner.
 
-## D-52. Pilot gate 1: randomised holdout: PROPOSED
+## D-52. Pilot gate 1: randomised holdout: DECIDED (revised)
 
-- **Design:** Bengaluru and Mumbai only, for six complete weeks (42 nights, Monday to Sunday). Half of assigned customers keep the ₹0 night fee and half pay ₹25. Evaluated on incremental contribution per assigned customer before fixed store cost (D-45).
-- **Kill criteria:** End the ₹0 arm if the incremental margin before store cost stays negative, with the 95% bootstrap CI upper bound below zero. Pause a city's night shift if its observed six-week net night contribution after the ₹2,300 per store-night cost is below zero.
+- **Revision reason:** The control arm's eight weeks at ₹25 are the observed ₹25 response. Gate 1 therefore does **not** re-test whether ₹0 lift "persists past week 8" — it confirms the ₹25 steady-state response and tests whether post-novelty retention/churn diverges between ₹0 and ₹25.
+- **Design:** Bengaluru and Mumbai only, for six complete weeks (42 nights, Monday to Sunday). Half of assigned customers keep the ₹0 night fee and half pay ₹25. Evaluated on incremental contribution per assigned customer before fixed store cost (`D-45`).
+- **Kill criteria & outcome rules:** End the ₹0 arm if the incremental margin before store cost stays negative, with the 95% bootstrap CI upper bound below zero; if the 95% CI straddles zero at Week 6, default to ₹25 (no uncompensated subsidy). Pause a city's night shift if the **₹25 arm** (scaled to full city volume, not blended CM) posts negative 6-week net night contribution after ₹2,300/store-night.
+- **Estimated 6-week exposure:** Running the 50% ₹0 arm in Bengaluru and Mumbai (13,642 FD users) costs an estimated **₹1,30,289.07** (L1–L8 avg) to **₹1,75,895.77** (L8 run-rate) in foregone margin before store cost (`outputs/memo_metrics.csv`). Combined with Hyderabad & Gurugram interim 4-store ₹25 loss (₹3,12,747.42), total 6-week pilot exposure is **₹4,43,036.49 to ₹4,88,643.19**.
 - **What it can prove:** The causal difference in margin, order frequency and repeat ordering between ₹0 and ₹25 over six weeks, and whether the ₹0 lift persists past the novelty period.
 - **What it cannot prove:** Retention beyond week six, the exact saving from store exits, or demand in Hyderabad and Gurugram, which are not in the test.
-- **Owner to confirm.**
+- **Owner approval:** Approved by the project owner.
 
-## D-53. Pilot gate 2: Mumbai cancellation cost: PROPOSED
+## D-53. Pilot gate 2: Mumbai cancellation cost: DECIDED
 
-- **Finding:** Mumbai's delivered-only margin is 234 orders above break-even at ₹25 (control margin base, ₹5,15,200 fixed store cost). Spreading the ₹13,836.76 surplus over all 379 cancelled Mumbai night orders (159 control + 220 free_delivery) yields the single break-even cancellation-cost threshold of **₹36.51 per cancelled night order**. On that same unified all-cancelled basis, charging ₹65 per cancelled order flips Mumbai to **+193 orders below break-even** (`ceil(515,200 / 56.213280) − 8,973 = 9,166 − 8,973 = +193`).
+- **Finding:** Mumbai's delivered-only margin is 234 orders above break-even at ₹25. Break-even on a cancellation cost is ₹36.51 per cancelled night order if the full surplus is spread over all 379 cancelled Mumbai night orders. That is the conservative basis and the one used. A control-rate basis gives about ₹39.38. The agent reported ₹39.44 for this basis, which does not match the arithmetic and must be corrected in code.
 - **Data gap:** The project files contain no rider payout ledger, so the cancellation cost cannot be measured from existing data.
-- **Rule:** Replace the gate with a two-week prospective audit by Operations and Finance, logging the actual rider payout and packaging write-off per cancelled night order in Mumbai. Consolidate or pause Mumbai's night stores if the actual cost is at or above ₹36.51.
+- **Rule & timing:** Replace the gate with a two-week prospective audit by Operations and Finance, logging the actual rider payout and packaging write-off per cancelled night order in Mumbai (completing at Week 3). Note the conservative mixed basis: control-arm surplus (234 orders) spread across all 379 cancelled orders (159 ctrl + 220 FD). If the actual cost is at or above ₹36.51, freeze Mumbai's expansion and consolidate/pause Mumbai's night stores **after** the Week 6 Gate 1 readout (or isolate Bengaluru alone if Mumbai is paused early) so Gate 1 is not compromised mid-run.
 - **Convention:** Integer break-even figures use `ceil(cost / margin)`, the first whole order count that covers the cost. Gaps are break-even minus actual orders, so negative means above break-even. Use this throughout.
-- **Owner to confirm.**
+- **Owner approval:** Approved by the project owner.
 
-## D-54. Pilot gate 3: store consolidation: PROPOSED
+## D-54. Pilot gate 3: store consolidation: DECIDED
 
 - **Basis:** Two night-enabled stores per city cost ₹2,57,600 per city over eight weeks (2 stores × 56 nights × ₹2,300). Break-even at two stores: Hyderabad 4,217 orders, Gurugram 4,438 orders (ceiling convention, control margin). Current actual orders are 5,061 and 5,239, so both would be above break-even if demand held.
-- **Rule:** Consolidate to two stores only if the D-52 holdout shows at least 90% of L8 control order pace retained at ₹25. Pause night delivery in a city fully if, after six weeks at two stores, its cumulative net night contribution is below zero, or its on-time rate falls more than 5 percentage points below the L8 control rate.
+- **Interim status (Weeks 1–6):** End free night delivery in Hyderabad and Gurugram immediately (₹25 fee), holding 4 stores open during the 6-week Gate 1 holdout (estimated 6-week net loss ₹3,12,747.42 at ₹25 control margin vs ₹4,17,691.74 at blended mix, `outputs/memo_metrics.csv`).
+- **Rule & fallback:** Consolidate to two stores only if the Gate 1 ₹25 arm in Bengaluru and Mumbai retains at least 90% of the **Bengaluru + Mumbai L8 control order pace** (`0.08756` night orders/user/week, `outputs/memo_metrics.csv`), paired with direct Hyderabad/Gurugram Weeks 1–6 ₹25 demand review. **Fallback if <90%:** pause night delivery in Hyderabad and Gurugram rather than consolidating blindly. At **Week 12** (after six weeks at two stores), pause night delivery in a city fully if its cumulative net night contribution is below zero, or its on-time rate falls more than 5 percentage points below the Bengaluru + Mumbai L8 control rate (`79.59%`, subject to `D-06` clock-start caveat).
+- **Memo length:** Keep the CFO memo strictly to **one page**; move full sensitivity tables, decomposition details, and city breakdowns to the report appendix.
 - **Assumption:** Break-even at two stores assumes demand holds after consolidation. The holdout must test this before any store change.
-- **Owner to confirm.**
+- **Owner approval:** Approved by the project owner.
+
+## Approval record
+
+- D-51 to D-54 approved by the project owner: pilot recommendation; six-week randomised holdout in Bengaluru and Mumbai; Mumbai cancellation threshold of ₹36.51 with a two-week Operations and Finance audit; two-store consolidation in Hyderabad and Gurugram, conditional on the holdout.
+- The memo is drafted on these decisions. Every figure in the memo must trace to a file in `outputs/`.
